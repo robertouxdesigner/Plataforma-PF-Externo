@@ -178,7 +178,7 @@ textarea{border-color:#8E919F}
 <div class="cols"><div class="r"><div><b>Nome completo</b><span>Roberto Araújo Filho</span></div><div><b>Data de nascimento</b><span>14/05/2000</span></div><div><b>CPF</b><span>123.456.789-00</span></div><div><b>Gênero</b><span>Masculino</span></div><div><b>Etnia/Cor</b><span>Branca</span></div><div><b>Nacionalidade(s)</b><span>Brasileira</span></div></div><div class="r"><div><b>País</b><span>Brasil</span></div><div><b>UF</b><span>RJ</span></div><div><b>Cidade</b><span>Rio de Janeiro</span></div><div><b>CEP</b><span>70-687-125</span></div><div><b>Endereço Residencial</b><span>SQNW 309 Bloco E</span></div><div><b>Bairro</b><span>Setor Noroeste</span></div><div><b>Nº</b><span>604</span></div><div><b>Complemento</b><span>APT 604</span></div></div></div>
 <div class="gen"><h4>Genitores</h4><div class="r"><div><b>Pai</b><span>Roberto Araújo</span></div><div><b>Mãe</b><span>Roberta Araújo</span></div></div></div></div></div>
 <div class="panel"><h3>Motivo da solicitação</h3><label class="l">Serviço*</label>
-<div class="srv"><select id="srv"><option value="Reg">Registrar arma de fogo</option><option value="Autorização de Aquisição de arma de fogo">Adquirir arma de fogo</option><option value="Renovação de CRAF">Renovar CRAF</option><option value="Porte">Solicitar porte de arma</option><option value="Transf">Transferir arma de fogo</option><option value="Ocorr">Registrar ocorrência em arma de fogo</option><option value="Traf">Solicitar guia de tráfego de arma de fogo</option></select><span class="info" title="Selecione o serviço desejado">!</span></div></div>
+<div class="srv"><select id="srv"><option value="Reg">Registrar arma de fogo</option><option value="Autorização de Aquisição de arma de fogo">Adquirir arma de fogo</option><option value="Renovação de CRAF">Renovar CRAF</option><option value="Porte">Solicitar porte de arma</option><option value="Transf">Transferir arma de fogo</option><option value="Ocorr">Registrar ocorrência em arma de fogo</option><option value="Traf">Solicitar guia de tráfego de arma de fogo</option><option value="RenReg">Renovar registro de arma de fogo</option></select><span class="info" title="Selecione o serviço desejado">!</span></div></div>
 </div>
 
 <div class="pane"><div class="panel" id="catBox"><h3>Categoria de Atividades</h3>
@@ -198,7 +198,7 @@ textarea{border-color:#8E919F}
 </div>
 
 <div class="pane">
-<div class="panel" id="cadBox" hidden><h3>Identificação da arma de fogo</h3><label class="l" for="cad">Código CAD SINARM*</label><span class="cadw"><input type="text" id="cad" class="sel" inputmode="numeric" aria-describedby="cadMsg" placeholder="Ex.: 123456789"><svg id="cadOk" viewBox="0 0 24 24" fill="none" stroke="#33A841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p id="cadMsg" role="status" style="font-size:12px;margin:6px 0 16px"></p><div class="grid" id="cadDados" style="column-gap:24px" hidden><div><label class="l">Número de série</label><div class="ro" id="armaSerie"></div></div><div><label class="l">Espécie</label><div class="ro" id="armaEsp"></div></div><div><label class="l">Calibre</label><div class="ro" id="armaCal"></div></div><div><label class="l">Modelo</label><div class="ro" id="armaMod"></div></div></div><div id="cadMais"></div><button type="button" class="btn" id="addCad" style="margin-top:16px" hidden>Adicionar outra arma</button></div>
+<div class="panel" id="cadBox" hidden><h3>Identificação da arma de fogo</h3><label class="l" for="cad">Código CAD SINARM*</label><span class="cadw"><input type="text" id="cad" class="sel" inputmode="numeric" aria-describedby="cadMsg" placeholder="Ex.: 123456789"><svg id="cadOk" viewBox="0 0 24 24" fill="none" stroke="#33A841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p id="cadMsg" role="status" style="font-size:12px;margin:6px 0 16px"></p><div class="grid" id="cadDados" style="column-gap:24px" hidden><div><label class="l">Número de série</label><div class="ro" id="armaSerie"></div></div><div><label class="l">Espécie</label><div class="ro" id="armaEsp"></div></div><div><label class="l">Calibre</label><div class="ro" id="armaCal"></div></div><div><label class="l" id="armaModL">Modelo</label><div class="ro" id="armaMod"></div></div></div><div id="cadMais"></div><button type="button" class="btn" id="addCad" style="margin-top:16px" hidden>Adicionar outra arma</button></div>
 <div class="panel" id="ocoBox" hidden><h3>Registro da ocorrência</h3><label class="l" for="oco">Tipo de ocorrência*</label><input type="text" id="oco" class="sel" list="ocoList" placeholder="Pesquisar tipo de ocorrência" autocomplete="off"><datalist id="ocoList"><option value="Apreensão"><option value="Dano ou inutilização"><option value="Extravio"><option value="Furto"><option value="Recuperação de arma furtada ou roubada"><option value="Roubo"></datalist><p style="font-size:12px;color:var(--g500);margin:6px 0 16px">Lista ilustrativa: a relação de tipos de ocorrência ainda será definida pelo PO.</p><label class="l" for="rel">Relato dos fatos*</label><textarea class="nec" id="rel" placeholder="Escreva aqui"></textarea></div>
 <div id="trafBox" hidden><div class="panel"><h3>Finalidade do deslocamento</h3><label class="l" for="fin">Finalidade*</label><select id="fin" class="sel"><option value="">Selecione</option><option>Treinamento</option><option>Manutenção de arma de fogo</option><option>Restituição de arma de fogo</option><option>Mudança de endereço</option><option>Caça</option></select></div><div class="panel" id="locBox" hidden><h3>Local de origem e de destino</h3><div class="loc"><div class="locC"><span class="locI"><img src="assets/guia-trafego/send.svg" alt="" width="17.5245" height="17.4811"></span><div class="locT"><span class="locL">Local de origem*</span><div id="locO"></div></div></div><span class="locA"><img src="assets/guia-trafego/arrow-right.svg" alt="" width="15.5" height="13.4813"></span><div class="locC"><span class="locI"><img src="assets/guia-trafego/map-marker.svg" alt="" width="15.5" height="18.55"></span><div class="locT"><span class="locL">Local de destino*</span><div id="locD"></div></div></div></div></div><div class="panel"><h3>Data do deslocamento</h3><div class="grid" style="column-gap:24px"><div><label class="l" for="dtDesl">Data do deslocamento*</label><input type="date" id="dtDesl"></div><div><label class="l" for="dias">Número de dias necessários*</label><select id="dias"><option value="">Selecione</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div></div></div>
 <div class="panel" id="armaBox"><h3>Espécie e Calibre</h3><div class="grid" style="column-gap:24px">
@@ -235,7 +235,7 @@ textarea{border-color:#8E919F}
 <div class="panel gru" id="gru"><div class="hd"><h3>Dados para pagamento da GRU</h3><button type="button" class="btn p i" onclick="document.getElementById('boleto').showModal()">Visualizar GRU <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg></button></div>
 <div class="r"><div><b>Nome do Contribuinte</b><span id="gruNome">Roberto Araújo Filho</span></div><div><b id="gruDocL">CPF</b><span id="gruDoc">123.456.789-00</span></div></div><hr>
 <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:300px"><div class="r" style="margin-bottom:16px"><div><b>UG/Gestão</b>167086/00001</div><div><b>Nome da Unidade Favorecida</b>Fundo do Exército</div><div><b>Código STN</b><span id="gruStn">140520</span></div><div><b>Código SIAR</b><span id="gruSiar">574</span></div><div><b>Data de Vencimento</b>20/11/2025</div></div>
-<div><b style="font-weight:500;display:block;margin-bottom:6px">Instruções</b>Recolhimento de taxa de Fisco Prod Contr EB Taxa de Cancelamento de CR PF</div></div>
+<div><b style="font-weight:500;display:block;margin-bottom:6px">Instruções</b><span id="gruInst">Recolhimento de taxa de Fisco Prod Contr EB Taxa de Cancelamento de CR PF</span></div></div>
 <div class="vl">Valor da GRU<b id="valor"></b></div></div>
 <div class="warn" id="warn2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/></svg><span><b>Boleto da GRU</b> Após sair dessa tela, você também pode acessar sua GRU de pagamento na coluna "Ações" no Portal de Solicitações. A análise só prossegue após a confirmação do pagamento.</span><button type="button" onclick="this.parentNode.style.display='none'" aria-label="Fechar">&times;</button></div></div>
 </div>
@@ -269,7 +269,7 @@ $('#cat').onchange=e=>{const s=e.target.value=='Servidor Público';$('#cargoBox'
 // CA 3 e CA 6: [cargo, reduzida se ativo, isento se ativo, calibre restrito]
 const CARGOS=[['Agente do GSI'],['Agente Prisional',0,1,1],['Agente da Escolta de Presos',0,1,1],['Analista Tributário da Receita Federal',0,0,1],['Analista Tributário do Trabalho',0,0,0],['Auditor Fiscal da Receita Federal',0,0,1],['Auditor Fiscal do Trabalho',0,0,0],['Força Nacional de Segurança',0,1,1],['Guarda Municipal',0,1,1],['Guarda Portuário (Quadro Efetivo)',0,1,0],['Guarda Prisional (Quadro Efetivo)',0,1,1],['Integrante da Abin',0,1,1],['Magistrado',0,0,1],['Membro do Ministério Público',0,0,1],['Outro',0,0,0],['Perito Criminal',0,0,1],['Policial Civil',1,1,1],['Policial Federal',1,1,1],['Policial Ferroviário Federal',1,1,0],['Policial Penal',1,1,1],['Policial Rodoviário Federal',1,1,1],['Policial da Câmara Federal',1,1,1],['Policial do Senado Federal',1,1,1],['Servidor do Quadro do Judiciário ou do Ministério Público no exercício de funções de segurança',0,0,1],['Servidores com atividade de fiscalização do IBAMA',0,0,0],['Servidores com atividade de fiscalização do ICMBio',0,0,0]];
 const TAXA='R$ 88,00'; // CA 8.1: valor parametrizável
-const cargos=()=>{$('#cargoList').innerHTML=(porte()||traf()?CARGOS_PORTE:CARGOS.filter(c=>transf()||c.length>1).map(c=>c[0])).map(c=>`<option value="${c}">`).join('')};
+const cargos=()=>{$('#cargoList').innerHTML=(porte()||traf()?CARGOS_PORTE:CARGOS.filter(c=>transf()||c.length>1&&!(renReg()&&c[0]=='Força Nacional de Segurança')).map(c=>c[0])).map(c=>`<option value="${c}">`).join('')};
 // HU 177: serviços por perfil (combinações ilustrativas, somente de uso permitido)
 const NOVOS=['Cidadão','Caçador de Subsistência'];
 const CAL_NOVOS={'Cidadão':{Pistola:['.22 LR','.380 ACP'],Revólver:['.22 LR','.32 S&W','.38 Special'],Espingarda:['12','20','28','.410'],Carabina:['.22 LR','.38 Special']},
@@ -280,7 +280,7 @@ const ISENTOS_PORTE=['Agente Prisional','Agente da Escolta de Presos','Guarda Mu
 const CARGOS_PORTE=[...ISENTOS_PORTE,'Analista Tributário da Receita Federal','Analista Tributário do Trabalho','Auditor Fiscal da Receita Federal','Auditor Fiscal do Trabalho','Outro','Perito Criminal','Servidor do Quadro do Judiciário ou do Ministério Público no exercício de funções de segurança','Servidores com atividade de fiscalização do IBAMA','Servidores com atividade de fiscalização do ICMBio'].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 const TAXA_PORTE='R$ 1.466,68'; // CA 7.1: valor parametrizável (STN 140384 / SIAR 388)
 // base ilustrativa: armas registradas em nome do solicitante
-const ARMAS_SINARM={'123456789':{armaSerie:'ABC12345',armaEsp:'Pistola',armaCal:'.380 ACP',armaMod:'Taurus G2c'},'987654321':{armaSerie:'XYZ98765',armaEsp:'Revólver',armaCal:'.38 Special',armaMod:'Taurus RT 85'}};
+const ARMAS_SINARM={'123456789':{armaSerie:'ABC12345',armaEsp:'Pistola',armaCal:'.380 ACP',armaMod:'Taurus G2c',armaMarca:'Taurus'},'987654321':{armaSerie:'XYZ98765',armaEsp:'Revólver',armaCal:'.38 Special',armaMod:'Taurus RT 85',armaMarca:'Taurus'}};
 // HU 181: Porte - Cidadão (uma ou mais armas)
 // HU 183/184: Transferência de Arma de Fogo (comprador pessoa física)
 const transf=()=>$('#srv').value=='Transf';
@@ -306,25 +306,54 @@ $('#fin').onchange=()=>{renderLocal();travar()};
 const valLoc=el=>{const w=el.closest('.locW');if(!w)return;const ok=!!el.value.trim();el.style.borderColor=ok?'var(--green)':'';w.querySelector('svg').toggleAttribute('hidden',!ok)};
 $('#locBox').oninput=e=>valLoc(e.target);
 $('#locBox').onchange=e=>{valLoc(e.target);if(e.target.id!='locSel')return;const l=$('#fin').value=='Treinamento'?CLUBES:ARMEIROS,r=l.find(([n])=>n==e.target.value);$('#locEnd').textContent=r?r[1]:'';$('#locEnd').style.color=r?'var(--green)':''};
-const sitBox=()=>{const h=traf()||ocorr()&&!CARGOS.some(c=>c.length>1&&c[0]==$('#cargo').value);$('#sitBox').hidden=h;if(h)limpaSit()};
-const cadSrv=()=>porte()||transf()||ocorr()||traf();
+const sitBox=()=>{const h=traf()||(ocorr()||renReg())&&!CARGOS.some(c=>c.length>1&&c[0]==$('#cargo').value);$('#sitBox').hidden=h;if(h)limpaSit()};
+
+// HU 190/191/192: Renovar Registro de Arma de Fogo (Cidadão e Caçador, Servidor Público, Pessoa Jurídica)
+const renReg=()=>$('#srv').value=='RenReg';
+// CA 3.1: na renovação a arma exibe marca em vez de modelo
+const campo=k=>renReg()&&k=='armaMod'?'armaMarca':k;
+const rotulo=(k,t)=>renReg()&&k=='armaMod'?'Marca':t;
+// CA 3.3 (HU 190): base ilustrativa de armas com ocorrência restritiva
+const ARMAS_RESTRITAS={'555555555':'Furto de Arma de Fogo'};
+const restMsg=v=>renReg()&&ARMAS_RESTRITAS[v]?`Arma com ocorrência restritiva (${ARMAS_RESTRITAS[v]}): não pode ser renovada.`:'';
+const nArmas=()=>[$('#cad'),...$$('#cadMais [data-cad]')].filter(i=>ARMAS_SINARM[i.value.trim()]).length;
+const DOCS_REN=[...['Federal','Estadual','Eleitoral','Militar'].map(j=>'Certidão negativa de antecedentes criminais da Justiça '+j),'Comprovante de ocupação lícita ou aposentadoria','Comprovante de residência fixa','Comprovante de capacidade técnica para o manuseio de arma de fogo','Comprovante de aptidão psicológica para o manuseio de arma de fogo'];
+const docsRen=()=>{const c=$('#cat').value;if(!c)return[];
+ if(c=='Caçador de Subsistência')return['Documento de identificação pessoal','Comprovante de residência em área rural','Atestado de bons antecedentes'].map(n=>doc(n));
+ if(CATS_PJ.includes(c))return[doc('Termo de constituição da empresa'),...(c.startsWith('Empresa')?[doc('Alvará de Autorização de Funcionamento (GESP)',['Alvará de Autorização de Funcionamento emitido pela Polícia Federal (GESP)'])]:[]),doc('Procuração',undefined,1)];
+ if(c=='Servidor Público'){const p=perfil();return p?(p.reduzida?DOCS_REN.slice(4,6):DOCS_REN).map(n=>doc(n)):[]}
+ return DOCS_REN.map(n=>doc(n))};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const renGru=()=>{const c=$('#cat').value,p=perfil(),n=nArmas(),pjc=CATS_PJ.includes(c);let t=null,msg='';
+ if(!c)msg='Selecione a categoria na etapa Formulário para calcular a taxa.';
+ else if(c=='Servidor Público'&&!p)msg='Informe cargo e situação funcional na etapa Formulário para calcular a taxa.';
+ else if(c=='Órgão Público sem Taxa')msg='<h3>Pagamento não necessário</h3><p>A categoria Órgão Público sem Taxa é isenta de GRU. A solicitação segue direto para análise.</p>';
+ else if(p&&p.isento)msg=`<h3>Pagamento não necessário</h3><p>Taxa isenta para ${p.cargo} (${p.sit}). Nenhuma GRU será gerada.</p>`;
+ else if(!n)msg='Informe ao menos um código CAD SINARM válido na etapa Armas para calcular a taxa.';
+ else t=c.startsWith('Empresa')?[75.67,'140600','647']:[88,'140589','620'];
+ $('#gru').hidden=!t;$('#semGru').hidden=!!t;$('#semGru').innerHTML=msg;if(!t)return;
+ $('#valor').innerHTML=`${brl(t[0]*n)}<small style="display:block;font-size:12px;font-weight:400">${n} ${n>1?'armas':'arma'} × ${brl(t[0])}</small>`;
+ $('#gruStn').textContent=t[1];$('#gruSiar').textContent=t[2];
+ $('#gruInst').textContent=c.startsWith('Empresa')?'Renovação do certificado de registro de arma de fogo para empresa de segurança privada e de transporte de valores':'Renovação do Certificado de Registro de Arma de Fogo';
+ $('#gruNome').textContent=pjc?$('#pj_razao').value||'-':'Roberto Araújo Filho';$('#gruDocL').textContent=pjc?'CNPJ':'CPF';$('#gruDoc').textContent=pjc?$('#pj_cnpj').value||'-':'123.456.789-00'};
+const cadSrv=()=>porte()||transf()||ocorr()||traf()||renReg();
 const porteCid=()=>porte()&&$('#cat').value=='Cidadão';
 const CAMPOS_ARMA=[['armaSerie','Número de série'],['armaEsp','Espécie'],['armaCal','Calibre'],['armaMod','Modelo']];
-const cadItem=n=>`<div class="cadItem" style="border-top:1px solid var(--g200);margin-top:16px;padding-top:16px"><div style="display:flex;justify-content:space-between;align-items:center"><label class="l" for="cadX${n}">Código CAD SINARM* (arma ${n+2})</label><button type="button" class="btn" data-remcad>Remover</button></div><span class="cadw"><input type="text" id="cadX${n}" class="sel" inputmode="numeric" data-cad placeholder="Ex.: 987654321"><svg viewBox="0 0 24 24" fill="none" stroke="#33A841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p role="status" style="font-size:12px;margin:6px 0 16px"></p><div class="grid" style="column-gap:24px" hidden>${CAMPOS_ARMA.map(([k,t])=>`<div><label class="l">${t}</label><div class="ro" data-k="${k}"></div></div>`).join('')}</div></div>`;
+const cadItem=n=>`<div class="cadItem" style="border-top:1px solid var(--g200);margin-top:16px;padding-top:16px"><div style="display:flex;justify-content:space-between;align-items:center"><label class="l" for="cadX${n}">Código CAD SINARM* (arma ${n+2})</label><button type="button" class="btn" data-remcad>Remover</button></div><span class="cadw"><input type="text" id="cadX${n}" class="sel" inputmode="numeric" data-cad placeholder="Ex.: 987654321"><svg viewBox="0 0 24 24" fill="none" stroke="#33A841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p role="status" style="font-size:12px;margin:6px 0 16px"></p><div class="grid" style="column-gap:24px" hidden>${CAMPOS_ARMA.map(([k,t])=>`<div><label class="l">${rotulo(k,t)}</label><div class="ro" data-k="${k}"></div></div>`).join('')}</div></div>`;
 let nCad=0;
-const limpaCads=()=>{$('#cadMais').innerHTML='';nCad=0;$('#addCad').hidden=true};
+const limpaCads=()=>{$('#cadMais').innerHTML='';nCad=0;$('#addCad').hidden=!renReg()};
 $('#addCad').onclick=()=>{$('#cadMais').insertAdjacentHTML('beforeend',cadItem(nCad++));$('#cadMais').lastElementChild.querySelector('input').focus()};
 $('#cadMais').oninput=e=>{const it=e.target.closest('.cadItem');if(!it)return;if(ARMAS_SINARM[e.target.value.trim()])return $('#cadMais').onchange(e);e.target.style.borderColor='';it.querySelector('svg').toggleAttribute('hidden',true);it.querySelector('.grid').hidden=true;it.querySelector('p').textContent=''};
 $('#cadMais').onchange=e=>{const it=e.target.closest('.cadItem');if(!it)return;const v=e.target.value.trim(),a=ARMAS_SINARM[v],erro=!!v&&!a,m=it.querySelector('p');
- it.querySelectorAll('[data-k]').forEach(d=>d.textContent=a?a[d.dataset.k]:'');
+ it.querySelectorAll('[data-k]').forEach(d=>d.textContent=a?a[campo(d.dataset.k)]:'');
  e.target.style.borderColor=erro?'#B3261E':'';if(a)setTimeout(()=>{if(ARMAS_SINARM[e.target.value.trim()])e.target.style.borderColor='var(--green)'},250);it.querySelector('svg').toggleAttribute('hidden',!a);it.querySelector('.grid').hidden=!a;m.style.color=erro?'#B3261E':a?'var(--green)':'';
- m.textContent=erro?'Código não encontrado entre as armas registradas em seu nome.':a?'Arma localizada.':''};
+ m.textContent=erro?restMsg(v)||'Código não encontrado entre as armas registradas em seu nome.':a?'Arma localizada.':''};
 $('#cadMais').onclick=e=>{if(e.target.closest('[data-remcad]'))e.target.closest('.cadItem').remove()};
 const cadOk=()=>!!ARMAS_SINARM[$('#cad').value.trim()];
 const validaCad=()=>{const v=$('#cad').value.trim(),a=ARMAS_SINARM[v],erro=!!v&&!a;
- ['armaSerie','armaEsp','armaCal','armaMod'].forEach(k=>$('#'+k).textContent=a?a[k]:'');
+ ['armaSerie','armaEsp','armaCal','armaMod'].forEach(k=>$('#'+k).textContent=a?a[campo(k)]:'');
  $('#cad').style.borderColor=erro?'#B3261E':'';if(a)setTimeout(()=>{if(cadOk())$('#cad').style.borderColor='var(--green)'},250);$('#cadOk').toggleAttribute('hidden',!a);$('#cadDados').hidden=!a;$('#cadMsg').style.color=erro?'#B3261E':a?'var(--green)':'';
- $('#cadMsg').textContent=erro?(transf()?'Código não encontrado entre as armas registradas no Sinarm.':'Código não encontrado entre as armas registradas em seu nome.'):a?'Arma localizada.':''};
+ $('#cadMsg').textContent=erro?restMsg(v)||(transf()?'Código não encontrado entre as armas registradas no Sinarm.':'Código não encontrado entre as armas registradas em seu nome.'):a?'Arma localizada.':''};
 const AQUISICAO='Autorização de Aquisição de arma de fogo';
 const aquis=()=>$('#srv').value==AQUISICAO;
 const novo=()=>{const c=$('#cat').value;return (aquis()||semAut())&&NOVOS.includes(c)?c:''};
@@ -338,8 +367,8 @@ const categorias=()=>{const o=l=>l.map(c=>`<option value="${c}">${c=='Servidor P
 const aplicaServico=()=>{const pt=cadSrv(),c=$('#cat');[['cat','Selecione a categoria'],['esp','Espécie'],['cal','Calibre'],['nec','Descrição'],['cargo','Cargo'],['sit','Situação funcional']].forEach(([i,t])=>$('label[for='+i+']').textContent=t+($('#srv').value=='Reg'&&i!='cat'?'':'*'));categorias();c.onchange({target:c});$('#catMsg').hidden=true;
  $('#necBox').hidden=pt;$('#armaBox').hidden=pt;$('#cadBox').hidden=!pt;$('#necPorte').hidden=!pt||ocorr();$('#ocoBox').hidden=!ocorr();$('#trafBox').hidden=!traf();renderLocal();
  cargos();$('#cargo').value='';limpaSit();sitBox();
- $('#necPL').textContent=traf()?'Razões de efetiva necessidade do deslocamento*':transf()?'Razões de efetiva necessidade para a transferência da arma de fogo para seu nome*':'Razões para a concessão do porte de arma de fogo*';$('#necPC').textContent='0/2.000 caracteres';
- $('#okSrv').textContent=traf()?'Guia de Tráfego de Arma de Fogo':ocorr()?'Registro de Ocorrência em Arma de Fogo':transf()?'Transferência de Arma de Fogo':porte()?'Porte de Arma de Fogo':'Autorização de Aquisição de Arma de Fogo';
+ $('#armaModL').textContent=rotulo('armaMod','Modelo');$('#necPL').textContent=renReg()?'Razões de efetiva necessidade para a renovação do registro*':traf()?'Razões de efetiva necessidade do deslocamento*':transf()?'Razões de efetiva necessidade para a transferência da arma de fogo para seu nome*':'Razões para a concessão do porte de arma de fogo*';$('#necPC').textContent='0/2.000 caracteres';
+ $('#okSrv').textContent=renReg()?'Renovação de Registro de Arma de Fogo':traf()?'Guia de Tráfego de Arma de Fogo':ocorr()?'Registro de Ocorrência em Arma de Fogo':transf()?'Transferência de Arma de Fogo':porte()?'Porte de Arma de Fogo':'Autorização de Aquisição de Arma de Fogo';
  $('#cad').value='';validaCad();limpaCads();armas();iniciaReg()};
 $('#srv').onchange=aplicaServico;
 $('#necP').oninput=()=>$('#necPC').textContent=$('#necP').value.length.toLocaleString('pt-BR')+'/2.000 caracteres';
@@ -381,6 +410,7 @@ const IC={q:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
  clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg>'};
 function renderDocs(){
+ if(renReg()&&!docs.length){$('#docs').innerHTML='<p>Selecione a categoria na etapa Formulário (para Servidor Público, também cargo e situação funcional) para ver os documentos exigidos.</p>';return}
  if(traf()&&!docs.length){$('#docs').innerHTML='<p>Selecione a finalidade na etapa Armas para ver o documento exigido.</p>';return}
  $('#docs').innerHTML=docs.map((d,i)=>{const tot=d.f.reduce((a,x)=>a+x.kb,0),n=d.f.length;
   const box=n?`<div class="nm"><div style="display:flex;gap:6px;align-items:center">${IC.q}${n>1?'Vários arquivos enviados':d.f[0].name}</div><small>${fmt(tot)}</small></div><button type="button" class="btn pb i" data-add="${i}">Anexar mais</button><button type="button" class="btn dl i" data-del="${i}">Excluir</button>`
@@ -420,6 +450,8 @@ const show=i=>{step=i;const portal=i<0,g=i==LAST;
   ?`<h3>Pagamento não necessário</h3><p>Não há necessidade de pagamento. Taxa isenta para ${p.cargo} (${p.sit}). Em caso de deferimento, o documento de Porte de Arma de Fogo será gerado diretamente.</p>`
   :`<h3>Pagamento após o deferimento</h3><p>Nenhum pagamento é necessário agora. Em caso de deferimento, total ou em parte, será gerada a GRU de ${TAXA_PORTE} (Expedição de porte de arma, código STN 140384 / SIAR 388). O documento de porte será emitido após a confirmação do pagamento.</p>`;
  gruReg(p);
+ $('#gruInst').textContent='Recolhimento de taxa de Fisco Prod Contr EB Taxa de Cancelamento de CR PF';
+ if(renReg())renGru();
  if(ocorr()||traf()){$$('.termo').forEach(t=>t.hidden=!/Ciência|Acompanhar/.test(t.querySelector('h3').textContent));$('#semTermo').hidden=true;$('#gru').hidden=true;$('#semGru').hidden=false;$('#semGru').innerHTML='<h3>Pagamento não necessário</h3><p>'+(traf()?'A guia de tráfego de arma de fogo é isenta':'O registro de ocorrência em arma de fogo é isento')+' de taxa. Nenhuma GRU será gerada.</p>'}
  document.body.classList.toggle('portal',portal);
  $('#crumb').innerHTML=HOME+(portal?['Iniciar nova solicitação']:reg()?CRUMBS[1]:CRUMBS[i]||PROC).map(c=>'<i>&#8250;</i>'+(portal?`<span>${c}</span>`:`<a href="#"${c==PROC[0]?' data-home':''}>${c}</a>`)).join('');
@@ -483,6 +515,8 @@ function iniciaReg(){limpaModo();eraGesp=false;preencheEmpresa(null);['rep_nome'
 $('#tipoBox').onchange=e=>{modo=e.target.value;$('#aut').value='';mostraAut();$('#cargo').value='';limpaSit();armas();armasReg=[novaArma()];ajustaPainel();renderComp();travar()};
 // toda regra de perfil parte da Categoria de Atividades
 $('#cargo').addEventListener('input',sitBox);
+// HU 192 CA 2: dados da empresa e do representante para pessoa jurídica
+const pjRen=()=>{if(renReg())$('#pjBox').hidden=!CATS_PJ.includes($('#cat').value)};
 $('#cat').addEventListener('change',()=>{sitBox();if(cadSrv()){limpaCads();validaCad()}
  if(aquis()){armas();$('#necBox').hidden=!!novo()}
  if($('#srv').value=='Reg'){limpaModo();const g=empresaGesp();if(g||eraGesp)preencheEmpresa(g?GESP:null);eraGesp=g;armas();ajustaPainel()}
@@ -516,7 +550,7 @@ $('#compBox').onclick=e=>{const r=e.target.closest('[data-rem]');if(r){armasReg.
 const falta1=()=>{const c=$('#cat').value;
  return porte()?(!c?['categoria']:[]):[]};
 const falta2=()=>reg()&&armasReg.some(a=>a.serie&&!serieOk(a.serie))?['número de série válido']:[];
-const docsReg=()=>traf()?($('#fin').value?[doc(DOC_FIN[$('#fin').value])]:[]):ocorr()?[doc('Documento comprobatório da ocorrência',['Boletim de ocorrência','Termo de decisão judicial','Documento emitido por órgão público'])]:comAut()?[doc('Nota fiscal')]:pj()?['Nota fiscal',...(!$('#cat').value?[]:[empresaGesp()?'Alvará de Autorização emitido pelo GESP':'Ofício com solicitação para registro de arma de fogo'])].map(n=>doc(n)):null;
+const docsReg=()=>renReg()?docsRen():traf()?($('#fin').value?[doc(DOC_FIN[$('#fin').value])]:[]):ocorr()?[doc('Documento comprobatório da ocorrência',['Boletim de ocorrência','Termo de decisão judicial','Documento emitido por órgão público'])]:comAut()?[doc('Nota fiscal')]:pj()?['Nota fiscal',...(!$('#cat').value?[]:[empresaGesp()?'Alvará de Autorização emitido pelo GESP':'Ofício com solicitação para registro de arma de fogo'])].map(n=>doc(n)):null;
 
 function gruReg(p){const c=$('#cat').value,t=TAXAS_PJ[c];
  $('#gruStn').textContent=pj()&&t?t[1]:'140520';$('#gruSiar').textContent=pj()&&t?t[2]:'574';
@@ -530,6 +564,7 @@ function gruReg(p){const c=$('#cat').value,t=TAXAS_PJ[c];
 $('#form').addEventListener('input',()=>travar());
 $('#form').addEventListener('change',()=>travar());
 
+$('#cat').addEventListener('change',pjRen);
 aplicaServico();
 show(-1);
 </script>
