@@ -142,6 +142,10 @@ textarea{border-color:#8E919F}
 .stepper .step:last-child{flex:1}.stepper .step:last-child .lb{margin:6px 0 0}
 .gru .vl b{display:block}
 .gru [style*="min-width:300px"]{flex:0 1 auto!important}
+.msg{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFEBB9;color:#856404;padding:12px 16px;border-radius:4px;margin-bottom:24px}
+.msg[hidden]{display:none}
+.msg div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.msg b{font-weight:700;line-height:16px}.msg span{line-height:24px}
+.msg i{display:flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -171,6 +175,7 @@ textarea{border-color:#8E919F}
 </div></div>
 
 <div id="form">
+<div class="msg" id="msgEmp" role="alert" hidden><div><i><img src="assets/mensagem/exclamation-triangle.svg" alt="" width="17.495" height="15.4688"></i><b>Aviso do sistema!</b><span>Você não tem autorização prévia de aquisição de arma de fogo. Continue o cadastro para enviar as documentações necessárias.</span></div></div>
 
 <div class="pane on">
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h3 style="margin-bottom:12px">Dados pessoais</h3><p class="sub">Estes dados foram pré-preenchidos da sua conta <b>gov.br</b></p></div><button type="button" class="btn p" id="editDados">Editar Dados</button></div>
@@ -178,7 +183,7 @@ textarea{border-color:#8E919F}
 <div class="cols"><div class="r"><div><b>Nome completo</b><span>Roberto Araújo Filho</span></div><div><b>Data de nascimento</b><span>14/05/2000</span></div><div><b>CPF</b><span>123.456.789-00</span></div><div><b>Gênero</b><span>Masculino</span></div><div><b>Etnia/Cor</b><span>Branca</span></div><div><b>Nacionalidade(s)</b><span>Brasileira</span></div></div><div class="r"><div><b>País</b><span>Brasil</span></div><div><b>UF</b><span>RJ</span></div><div><b>Cidade</b><span>Rio de Janeiro</span></div><div><b>CEP</b><span>70-687-125</span></div><div><b>Endereço Residencial</b><span>SQNW 309 Bloco E</span></div><div><b>Bairro</b><span>Setor Noroeste</span></div><div><b>Nº</b><span>604</span></div><div><b>Complemento</b><span>APT 604</span></div></div></div>
 <div class="gen"><h4>Genitores</h4><div class="r"><div><b>Pai</b><span>Roberto Araújo</span></div><div><b>Mãe</b><span>Roberta Araújo</span></div></div></div></div></div>
 <div class="panel"><h3>Motivo da solicitação</h3><label class="l">Serviço*</label>
-<div class="srv"><select id="srv"><option value="Reg">Registrar arma de fogo</option><option value="Autorização de Aquisição de arma de fogo">Adquirir arma de fogo</option><option value="Renovação de CRAF">Renovar CRAF</option><option value="Porte">Solicitar porte de arma</option><option value="Transf">Transferir arma de fogo</option><option value="Ocorr">Registrar ocorrência em arma de fogo</option><option value="Traf">Solicitar guia de tráfego de arma de fogo</option><option value="RenReg">Renovar registro de arma de fogo</option></select><span class="info" title="Selecione o serviço desejado">!</span></div></div>
+<div class="srv"><select id="srv"><option value="Autorização de Aquisição de arma de fogo">Adquirir arma de fogo</option><option value="Reg">Registrar arma de fogo</option><option value="RenReg">Renovar registro de arma de fogo (renovar CRAF)</option><option value="Transf">Transferir arma de fogo</option><option value="Ocorr">Registrar ocorrência em arma de fogo</option><option value="Traf">Solicitar guia de tráfego de arma de fogo</option><option value="Porte">Solicitar porte de arma de fogo</option></select><span class="info" title="Selecione o serviço desejado">!</span></div></div>
 </div>
 
 <div class="pane"><div class="panel" id="catBox"><h3>Categoria de Atividades</h3>
@@ -191,7 +196,6 @@ textarea{border-color:#8E919F}
 <div id="sitBox"><label class="l" for="sit" id="sitL" style="margin-top:16px">Situação funcional*</label>
 <div role="radiogroup" aria-labelledby="sitL" style="display:flex;gap:24px"><label class="chk" style="margin-top:0"><input type="radio" name="sit" value="Ativo"> Ativo</label><label class="chk" style="margin-top:0"><input type="radio" name="sit" value="Aposentado"> Aposentado</label></div></div></div>
 </div>
-<div class="panel" id="tipoBox" hidden><h3>Tipo de solicitação</h3><p>Você já possui autorização de aquisição de arma de fogo válida?</p><label class="chk"><input type="radio" name="modo" value="com"> Com autorização prévia</label><label class="chk"><input type="radio" name="modo" value="sem"> Sem autorização prévia</label></div>
 <div class="panel" id="autBox" hidden><h3>Autorização de aquisição</h3><label class="l" for="aut">Selecione a autorização</label><select id="aut" class="sel"></select><p id="autMsg" role="alert" style="color:#B3261E" hidden>Não há autorização válida disponível.</p><div class="grid3" id="autDados" style="margin-top:16px" hidden></div></div>
 <div id="pjBox" hidden><div class="panel"><h3>Dados da empresa</h3><div class="grid3"><div><label class="l" for="pj_cnpj">CNPJ Empresa</label><input type="text" id="pj_cnpj"></div><div class="sp2"><label class="l" for="pj_razao">Razão Social</label><input type="text" id="pj_razao"></div></div></div>
 <div class="panel"><h3>Dados do representante</h3><div class="grid3"><div><label class="l" for="rep_nome">Nome</label><input type="text" id="rep_nome"></div><div><label class="l" for="rep_cpf">CPF</label><input type="text" id="rep_cpf"></div><div><label class="l" for="rep_mail">E-mail</label><input type="email" id="rep_mail"></div></div></div></div>
@@ -200,13 +204,12 @@ textarea{border-color:#8E919F}
 <div class="pane">
 <div class="panel" id="cadBox" hidden><h3>Identificação da arma de fogo</h3><label class="l" for="cad">Código CAD SINARM*</label><span class="cadw"><input type="text" id="cad" class="sel" inputmode="numeric" aria-describedby="cadMsg" placeholder="Ex.: 123456789"><svg id="cadOk" viewBox="0 0 24 24" fill="none" stroke="#33A841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p id="cadMsg" role="status" style="font-size:12px;margin:6px 0 16px"></p><div class="grid" id="cadDados" style="column-gap:24px" hidden><div><label class="l">Número de série</label><div class="ro" id="armaSerie"></div></div><div><label class="l">Espécie</label><div class="ro" id="armaEsp"></div></div><div><label class="l">Calibre</label><div class="ro" id="armaCal"></div></div><div><label class="l" id="armaModL">Modelo</label><div class="ro" id="armaMod"></div></div></div><div id="cadMais"></div><button type="button" class="btn" id="addCad" style="margin-top:16px" hidden>Adicionar outra arma</button></div>
 <div class="panel" id="ocoBox" hidden><h3>Registro da ocorrência</h3><label class="l" for="oco">Tipo de ocorrência*</label><input type="text" id="oco" class="sel" list="ocoList" placeholder="Pesquisar tipo de ocorrência" autocomplete="off"><datalist id="ocoList"><option value="Apreensão"><option value="Dano ou inutilização"><option value="Extravio"><option value="Furto"><option value="Recuperação de arma furtada ou roubada"><option value="Roubo"></datalist><p style="font-size:12px;color:var(--g500);margin:6px 0 16px">Lista ilustrativa: a relação de tipos de ocorrência ainda será definida pelo PO.</p><label class="l" for="rel">Relato dos fatos*</label><textarea class="nec" id="rel" placeholder="Escreva aqui"></textarea></div>
-<div id="trafBox" hidden><div class="panel"><h3>Finalidade do deslocamento</h3><label class="l" for="fin">Finalidade*</label><select id="fin" class="sel"><option value="">Selecione</option><option>Treinamento</option><option>Manutenção de arma de fogo</option><option>Restituição de arma de fogo</option><option>Mudança de endereço</option><option>Caça</option></select></div><div class="panel" id="locBox" hidden><h3>Local de origem e de destino</h3><div class="loc"><div class="locC"><span class="locI"><img src="assets/guia-trafego/send.svg" alt="" width="17.5245" height="17.4811"></span><div class="locT"><span class="locL">Local de origem*</span><div id="locO"></div></div></div><span class="locA"><img src="assets/guia-trafego/arrow-right.svg" alt="" width="15.5" height="13.4813"></span><div class="locC"><span class="locI"><img src="assets/guia-trafego/map-marker.svg" alt="" width="15.5" height="18.55"></span><div class="locT"><span class="locL">Local de destino*</span><div id="locD"></div></div></div></div></div><div class="panel"><h3>Data do deslocamento</h3><div class="grid" style="column-gap:24px"><div><label class="l" for="dtDesl">Data do deslocamento*</label><input type="date" id="dtDesl"></div><div><label class="l" for="dias">Número de dias necessários*</label><select id="dias"><option value="">Selecione</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div></div></div>
+<div id="trafBox" hidden><div class="panel"><h3>Finalidade do deslocamento</h3><label class="l" for="fin">Finalidade*</label><select id="fin" class="sel"><option value="">Selecione</option><option>Treinamento</option><option>Manutenção de arma de fogo</option><option>Restituição de arma de fogo</option><option>Mudança de endereço</option></select></div><div class="panel" id="locBox" hidden><h3>Local de origem e de destino</h3><div class="loc"><div class="locC"><span class="locI"><img src="assets/guia-trafego/send.svg" alt="" width="17.5245" height="17.4811"></span><div class="locT"><span class="locL">Local de origem*</span><div id="locO"></div></div></div><span class="locA"><img src="assets/guia-trafego/arrow-right.svg" alt="" width="15.5" height="13.4813"></span><div class="locC"><span class="locI"><img src="assets/guia-trafego/map-marker.svg" alt="" width="15.5" height="18.55"></span><div class="locT"><span class="locL">Local de destino*</span><div id="locD"></div></div></div></div></div><div class="panel"><h3>Data do deslocamento</h3><div class="grid" style="column-gap:24px"><div><label class="l" for="dtDesl">Data do deslocamento*</label><input type="date" id="dtDesl"></div><div><label class="l" for="dias">Número de dias necessários*</label><select id="dias"><option value="">Selecione</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div></div></div>
 <div class="panel" id="armaBox"><h3>Espécie e Calibre</h3><div class="grid" style="column-gap:24px">
 <div><label class="l" for="esp">Espécie*</label><select id="esp"></select></div>
 <div><label class="l" for="cal">Calibre*</label><select id="cal" disabled><option value="">Selecione</option></select></div>
 </div></div>
 <div id="compBox" hidden></div>
-<div class="panel" id="necBox"><h3>Declaração de Efetiva Necessidade</h3><label class="l" for="nec">Descrição*</label><textarea class="nec" id="nec" placeholder="Escreva aqui"></textarea></div>
 </div>
 
 <div class="pane">
@@ -293,13 +296,13 @@ const RESID_END='SQNW 309 Bloco E, nº 604, APT 604 - Setor Noroeste, Rio de Jan
 // bases ilustrativas de clubes de tiro e armeiros
 const CLUBES=[['Clube de Tiro Rio','Av. Brasil, 5000 - Penha, Rio de Janeiro/RJ'],['Clube de Tiro Niterói','Rua Dr. Celestino, 120 - Centro, Niterói/RJ'],['Clube de Tiro Brasília','SCES Trecho 2 - Asa Sul, Brasília/DF']];
 const ARMEIROS=[['Armaria Central','Rua do Catete, 210 - Catete, Rio de Janeiro/RJ'],['Armeiro Silva & Filhos','Rua Gavião Peixoto, 55 - Icaraí, Niterói/RJ']];
-const DOC_FIN={'Treinamento':'Documento do clube de tiro','Manutenção de arma de fogo':'Documento de licenciamento do armeiro','Restituição de arma de fogo':'Documento de termo do órgão judicial','Mudança de endereço':'Documento do novo local de residência','Caça':'Comprovante de filiação a entidade de caça'};
+const DOC_FIN={'Treinamento':'Documento do clube de tiro','Manutenção de arma de fogo':'Documento de licenciamento do armeiro','Restituição de arma de fogo':'Documento de termo do órgão judicial','Mudança de endereço':'Documento do novo local de residência'};
 const ro=v=>`<div class="ro">${v}</div>`;
 const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#33A841" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const livre=id=>`<span class="cadw locW"><input type="text" id="${id}" class="sel" placeholder="Escreva aqui">${CHK}</span>`;
 const base=l=>`<span class="cadw locW locS"><select id="locSel" class="sel"><option value="">Selecione</option>${l.map(([n])=>`<option>${n}</option>`).join('')}</select>${CHK}</span><div class="ro" id="locEnd" style="margin-top:8px"></div>`;
 const renderLocal=()=>{const f=$('#fin').value;$('#locBox').hidden=!f;if(!f)return;
- const [o,d]={'Treinamento':[ro(RESID_END),base(CLUBES)],'Manutenção de arma de fogo':[ro(RESID_END),base(ARMEIROS)],'Restituição de arma de fogo':[livre('locOIn'),ro(RESID_END)],'Mudança de endereço':[ro(RESID_END),livre('locDIn')],'Caça':[ro(RESID_END),livre('locDIn')]}[f];
+ const [o,d]={'Treinamento':[ro(RESID_END),base(CLUBES)],'Manutenção de arma de fogo':[ro(RESID_END),base(ARMEIROS)],'Restituição de arma de fogo':[livre('locOIn'),ro(RESID_END)],'Mudança de endereço':[ro(RESID_END),livre('locDIn')]}[f];
  $('#locO').innerHTML=o;$('#locD').innerHTML=d};
 $('#fin').onchange=()=>{renderLocal();travar()};
 // validação dos locais: valor informado deixa borda verde e exibe o check
@@ -364,10 +367,10 @@ const CATS_PJ=['Órgão Público com Taxa','Órgão Público sem Taxa','Empresa 
 const categorias=()=>{const o=l=>l.map(c=>`<option value="${c}">${c=='Servidor Público'?'Servidor Público (porte por prerrogativa de função)':c}</option>`).join('');
  $('#cat').innerHTML='<option value="">Selecione a categoria</option>'+(traf()?o(['Cidadão','Servidor Público']):transf()||ocorr()?o(CATS_PF):o([...CATS_PJ,...CATS_PF]));
  $('#cat').value=''};
-const aplicaServico=()=>{const pt=cadSrv(),c=$('#cat');[['cat','Selecione a categoria'],['esp','Espécie'],['cal','Calibre'],['nec','Descrição'],['cargo','Cargo'],['sit','Situação funcional']].forEach(([i,t])=>$('label[for='+i+']').textContent=t+($('#srv').value=='Reg'&&i!='cat'?'':'*'));categorias();c.onchange({target:c});$('#catMsg').hidden=true;
- $('#necBox').hidden=pt;$('#armaBox').hidden=pt;$('#cadBox').hidden=!pt;$('#necPorte').hidden=!pt||ocorr();$('#ocoBox').hidden=!ocorr();$('#trafBox').hidden=!traf();renderLocal();
+const aplicaServico=()=>{const pt=cadSrv(),c=$('#cat');[['cat','Selecione a categoria'],['esp','Espécie'],['cal','Calibre'],['cargo','Cargo'],['sit','Situação funcional']].forEach(([i,t])=>$('label[for='+i+']').textContent=t+($('#srv').value=='Reg'&&i!='cat'?'':'*'));categorias();c.onchange({target:c});$('#catMsg').hidden=true;
+ $('#armaBox').hidden=pt;$('#cadBox').hidden=!pt;$('#ocoBox').hidden=!ocorr();$('#trafBox').hidden=!traf();renderLocal();
  cargos();$('#cargo').value='';limpaSit();sitBox();
- $('#armaModL').textContent=rotulo('armaMod','Modelo');$('#necPL').textContent=renReg()?'Razões de efetiva necessidade para a renovação do registro*':traf()?'Razões de efetiva necessidade do deslocamento*':transf()?'Razões de efetiva necessidade para a transferência da arma de fogo para seu nome*':'Razões para a concessão do porte de arma de fogo*';$('#necPC').textContent='0/2.000 caracteres';
+ $('#armaModL').textContent=rotulo('armaMod','Modelo');$('#necPL').textContent=renReg()?'Razões de efetiva necessidade para a renovação do registro*':aquis()?'Razões de efetiva necessidade para a aquisição de arma de fogo*':$('#srv').value=='Reg'?'Razões de efetiva necessidade para o registro de arma de fogo*':transf()?'Razões de efetiva necessidade para a transferência da arma de fogo para seu nome*':'Razões para a concessão do porte de arma de fogo*';$('#necPC').textContent='0/2.000 caracteres';
  $('#okSrv').textContent=renReg()?'Renovação de Registro de Arma de Fogo':traf()?'Guia de Tráfego de Arma de Fogo':ocorr()?'Registro de Ocorrência em Arma de Fogo':transf()?'Transferência de Arma de Fogo':porte()?'Porte de Arma de Fogo':'Autorização de Aquisição de Arma de Fogo';
  $('#cad').value='';validaCad();limpaCads();armas();iniciaReg()};
 $('#srv').onchange=aplicaServico;
@@ -430,8 +433,6 @@ $('#editDados').onclick=()=>{const pp=$('#pp'),on=!pp.classList.contains('edit')
 let step=-1;
 const steps=$$('.step'),panes=$$('.pane'),LAST=panes.length-1;
 const NEXT=['Continuar para Formulário','Continuar para Armas','Continuar para Documentos','Continuar para Termos','Enviar Solicitação ✓'];
-const PROC=['Iniciar nova solicitação','Controle de Processo de Armas de Fogo','Renovação de CRAF'];
-const CRUMBS=[['Consulta de solicitação de usuário','Controle de Processo de Armas de Fogo'],['Solicitações','Registrar Arma de Fogo']];
 const HOME='<a href="#" data-home aria-label="Início"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIzLjMwMjkiIGhlaWdodD0iMjAuNjY2NyIgdmlld0JveD0iMCAwIDIzLjMwMjkgMjAuNjY2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImhvbWUiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMjIuMzMzMyAxMEMyMi4xMTY4IDEwLjAwMSAyMS45MDYgOS45MzA3IDIxLjczMzMgOS44TDExLjY2NjcgMi4yNTMzM0wxLjYgOS44QzEuMzg3ODMgOS45NTkxMyAxLjEyMTEzIDEwLjAyNzUgMC44NTg1ODMgOS45ODk5NUMwLjU5NjAzMiA5Ljk1MjQ0IDAuMzU5MTM0IDkuODEyMTcgMC4yMDAwMDQgOS42QzAuMDQwODc0NCA5LjM4NzgzIC0wLjAyNzQ1MjcgOS4xMjExMyAwLjAxMDA1NDYgOC44NTg1OEMwLjA0NzU2MTggOC41OTYwMyAwLjE4NzgzMSA4LjM1OTEzIDAuNDAwMDA0IDguMkwxMS4wNjY3IDAuMkMxMS4yMzk4IDAuMDcwMTc4IDExLjQ1MDMgMCAxMS42NjY3IDBDMTEuODgzIDAgMTIuMDkzNiAwLjA3MDE3OCAxMi4yNjY3IDAuMkwyMi45MzMzIDguMkMyMy4xMjcgOC4zNTcyNiAyMy4yNTQ4IDguNTgxMjEgMjMuMjkxOCA4LjgyNzg5QzIzLjMyODggOS4wNzQ1OCAyMy4yNzIzIDkuMzI2MTggMjMuMTMzMyA5LjUzMzMzQzIzLjA0ODQgOS42NzA2NCAyMi45MzEgOS43ODUgMjIuNzkxNSA5Ljg2NjM3QzIyLjY1MiA5Ljk0NzczIDIyLjQ5NDcgOS45OTM2MiAyMi4zMzMzIDEwVjEwWiIgZmlsbD0iIzM3M0M0MiIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xOS42NjY3IDIwLjY2NjdIMy42NjY2N0MzLjQwMjUzIDIwLjY2MzIgMy4xNTAxOCAyMC41NTY3IDIuOTYzMzggMjAuMzdDMi43NzY1OSAyMC4xODMyIDIuNjcwMTIgMTkuOTMwOCAyLjY2NjY3IDE5LjY2NjdWN0MyLjY2NjY3IDYuNzM0NzggMi43NzIwMyA2LjQ4MDQzIDIuOTU5NTYgNi4yOTI4OUMzLjE0NzEgNi4xMDUzNiAzLjQwMTQ1IDYgMy42NjY2NyA2QzMuOTMxODkgNiA0LjE4NjI0IDYuMTA1MzYgNC4zNzM3OCA2LjI5Mjg5QzQuNTYxMzEgNi40ODA0MyA0LjY2NjY3IDYuNzM0NzggNC42NjY2NyA3VjE4LjY2NjdIMTguNjY2N1Y3QzE4LjY2NjcgNi43MzQ3OCAxOC43NzIgNi40ODA0MyAxOC45NTk2IDYuMjkyODlDMTkuMTQ3MSA2LjEwNTM2IDE5LjQwMTUgNiAxOS42NjY3IDZDMTkuOTMxOSA2IDIwLjE4NjIgNi4xMDUzNiAyMC4zNzM4IDYuMjkyODlDMjAuNTYxMyA2LjQ4MDQzIDIwLjY2NjcgNi43MzQ3OCAyMC42NjY3IDdWMTkuNjY2N0MyMC42NjMyIDE5LjkzMDggMjAuNTU2OCAyMC4xODMyIDIwLjM3IDIwLjM3QzIwLjE4MzIgMjAuNTU2NyAxOS45MzA4IDIwLjY2MzIgMTkuNjY2NyAyMC42NjY3VjIwLjY2NjdaIiBmaWxsPSIjMzczQzQyIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE0LjMzMzMgMjAuNjY2N0MxNC4wNjkyIDIwLjY2MzIgMTMuODE2OCAyMC41NTY3IDEzLjYzIDIwLjM3QzEzLjQ0MzMgMjAuMTgzMiAxMy4zMzY4IDE5LjkzMDggMTMuMzMzMyAxOS42NjY3VjExLjMzMzNIMTBWMTkuNjY2N0MxMCAxOS45MzE5IDkuODk0NjUgMjAuMTg2MiA5LjcwNzExIDIwLjM3MzhDOS41MTk1NyAyMC41NjEzIDkuMjY1MjIgMjAuNjY2NyA5IDIwLjY2NjdDOC43MzQ3OSAyMC42NjY3IDguNDgwNDMgMjAuNTYxMyA4LjI5MjkgMjAuMzczOEM4LjEwNTM2IDIwLjE4NjIgOCAxOS45MzE5IDggMTkuNjY2N1YxMC4zMzMzQzguMDAzNDYgMTAuMDY5MiA4LjEwOTkyIDkuODE2ODQgOC4yOTY3MiA5LjYzMDA1QzguNDgzNTEgOS40NDMyNSA4LjczNTg2IDkuMzM2NzkgOSA5LjMzMzMzSDE0LjMzMzNDMTQuNTk3NSA5LjMzNjc5IDE0Ljg0OTggOS40NDMyNSAxNS4wMzY2IDkuNjMwMDVDMTUuMjIzNCA5LjgxNjg0IDE1LjMyOTkgMTAuMDY5MiAxNS4zMzMzIDEwLjMzMzNWMTkuNjY2N0MxNS4zMjk5IDE5LjkzMDggMTUuMjIzNCAyMC4xODMyIDE1LjAzNjYgMjAuMzdDMTQuODQ5OCAyMC41NTY3IDE0LjU5NzUgMjAuNjYzMiAxNC4zMzMzIDIwLjY2NjdaIiBmaWxsPSIjMzczQzQyIi8+CjwvZz4KPC9zdmc+Cg==" alt=""></a>';
 const aceitos=()=>$$('.termo:not([hidden]) .aceite').every(c=>c.checked);
 const cadPendente=()=>porte()&&!cadOk();
@@ -441,6 +442,8 @@ const travar=()=>{$('#avisoCad').hidden=!cadPendente();
  $('#next').disabled=false;$('#faltaReg').hidden=true;$('#avisoCad').hidden=true};
 const show=i=>{step=i;const portal=i<0,g=i==LAST;
  syncDocs();const p=perfil();
+ msgEmp();
+ $('#necPorte').hidden=ocorr()||traf()||pj();
  const rpf=$('#srv').value=='Reg'&&CATS_PF.includes($('#cat').value); // HU 179: registro pessoa física, 3 termos
  $$('.termo').forEach(t=>t.hidden=(pj()&&!rpf)||('completa' in t.dataset&&(rpf||comAut()||!!(p&&p.reduzida))));$('#semTermo').hidden=!pj()||rpf;renderComp();
  const cobra=!porte()&&!!p&&!p.isento;$('#gru').hidden=!cobra;$('#semGru').hidden=cobra;$('#valor').textContent=TAXA;
@@ -454,7 +457,9 @@ const show=i=>{step=i;const portal=i<0,g=i==LAST;
  if(renReg())renGru();
  if(ocorr()||traf()){$$('.termo').forEach(t=>t.hidden=!/Ciência|Acompanhar/.test(t.querySelector('h3').textContent));$('#semTermo').hidden=true;$('#gru').hidden=true;$('#semGru').hidden=false;$('#semGru').innerHTML='<h3>Pagamento não necessário</h3><p>'+(traf()?'A guia de tráfego de arma de fogo é isenta':'O registro de ocorrência em arma de fogo é isento')+' de taxa. Nenhuma GRU será gerada.</p>'}
  document.body.classList.toggle('portal',portal);
- $('#crumb').innerHTML=HOME+(portal?['Iniciar nova solicitação']:reg()?CRUMBS[1]:CRUMBS[i]||PROC).map(c=>'<i>&#8250;</i>'+(portal?`<span>${c}</span>`:`<a href="#"${c==PROC[0]?' data-home':''}>${c}</a>`)).join('');
+ // Início › Iniciar nova solicitação › serviço (o último item é a página atual, sem link)
+ const trilha=['Iniciar nova solicitação',...(i>0?[$('#srv').selectedOptions[0].text]:[])];
+ $('#crumb').innerHTML=HOME+trilha.map((c,j)=>'<i>&#8250;</i>'+(j<trilha.length-1?`<a href="#" data-home>${c}</a>`:`<span aria-current="page">${c}</span>`)).join('');
  $('#tit').textContent=portal?'Iniciar nova solicitação':'SINARM Defesa';
  $('#busca').hidden=!portal;$('#portal').hidden=!portal;$('#stepper').style.display=portal?'none':'';$('#form').style.display=portal?'none':'';
  steps.forEach((s,j)=>s.className='step'+(j<i||(i==0&&j==0)?' done':j==i?' cur':''));
@@ -472,13 +477,15 @@ $('#crumb').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefa
 $('[data-go]').onclick=()=>show(0);
 $('#busca').oninput=e=>{const q=e.target.value.toLowerCase();$$('.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q))};
 $$('.aceite').forEach(c=>c.onchange=travar);
+// aviso para perfis de empresa e órgão público no Registro (etapa Armas)
+const msgEmp=()=>$('#msgEmp').hidden=step!=2||!($('#srv').value=='Reg'&&CATS_PJ.includes($('#cat').value));
 // HU 179 (pessoa física) e HU 180 (pessoa jurídica): Registrar Arma de Fogo
-const reg=()=>$('#srv').value=='Reg'?'RegPJ':'';
+const reg=()=>$('#srv').value=='Reg'?(CATS_PF.includes($('#cat').value)?'RegPF':'RegPJ'):'';
 const pj=()=>reg()=='RegPJ';
 // autorização ilustrativa: espécie e calibre preenchidos automaticamente
 const AUT_REG={num:'12312399',esp:'Pistola',cal:'.380 ACP'};
 const novaArma=()=>({esp:AUT_REG.esp,cal:AUT_REG.cal});
-let modo='',armasReg=[];
+let modo='sem',armasReg=[];
 const comAut=()=>reg()=='RegPF'&&modo=='com';
 const semAut=()=>reg()=='RegPF'&&modo=='sem';
 const MARCAS=['Beretta','Boito','CBC','Glock','Imbel','Rossi','Taurus','Outra'];
@@ -501,24 +508,23 @@ const mostraAut=()=>{const a=autSel();$('#autDados').hidden=!a;
  $('#autDados').innerHTML=a?[['Número da autorização',a.num],['Categoria',a.cat],...(a.cargo?[['Cargo',a.cargo]]:[]),['Espécie',a.esp],['Calibre',a.cal]].map(([n,v])=>`<div><label class="l">${n}</label><input type="text" value="${v}" aria-label="${n}" disabled></div>`).join(''):''};
 $('#aut').onchange=()=>{mostraAut();renderComp();travar()};
 
-const ajustaPainel=()=>{const r=reg(),c=$('#cat').value,pf=r=='RegPF'&&!!c;
- $('#tipoBox').hidden=!pf;$('#autBox').hidden=!comAut();$('#pjBox').hidden=!(pj()&&c);$('#compBox').hidden=!r;
+const ajustaPainel=()=>{const r=reg(),c=$('#cat').value;
+$('#autBox').hidden=!comAut();$('#pjBox').hidden=!(pj()&&c);$('#compBox').hidden=!r;
  if(!r)return;
  const sp=semAut()&&c=='Servidor Público';
- $('#armaBox').hidden=!semAut();$('#necBox').hidden=!sp;$('#cargoBox').hidden=!sp};
+ $('#armaBox').hidden=!semAut();$('#cargoBox').hidden=!sp};
 const preencheAut=()=>{const v=autsValidas();$('#aut').innerHTML='<option value="">Selecionar</option>'+v.map(a=>`<option value="${a.num}">${a.num} - ${a.esp} ${a.cal} (válida por mais ${60-a.dias} dias)</option>`).join('');
  $('#aut').value='';$('#aut').disabled=!v.length;$('#autMsg').hidden=!!v.length;mostraAut()};
-const limpaModo=()=>{modo='';$$('[name=modo]').forEach(e=>e.checked=false);armasReg=[novaArma()];preencheAut()};
+const limpaModo=()=>{armasReg=[novaArma()];preencheAut()};
 function iniciaReg(){limpaModo();eraGesp=false;preencheEmpresa(null);['rep_nome','rep_cpf','rep_mail'].forEach(i=>$('#'+i).value='');
  if(reg())$('#okSrv').textContent='Registro de Arma de Fogo';
  ajustaPainel();renderComp()}
-$('#tipoBox').onchange=e=>{modo=e.target.value;$('#aut').value='';mostraAut();$('#cargo').value='';limpaSit();armas();armasReg=[novaArma()];ajustaPainel();renderComp();travar()};
 // toda regra de perfil parte da Categoria de Atividades
 $('#cargo').addEventListener('input',sitBox);
 // HU 192 CA 2: dados da empresa e do representante para pessoa jurídica
 const pjRen=()=>{if(renReg())$('#pjBox').hidden=!CATS_PJ.includes($('#cat').value)};
 $('#cat').addEventListener('change',()=>{sitBox();if(cadSrv()){limpaCads();validaCad()}
- if(aquis()){armas();$('#necBox').hidden=!!novo()}
+ if(aquis()){armas()}
  if($('#srv').value=='Reg'){limpaModo();const g=empresaGesp();if(g||eraGesp)preencheEmpresa(g?GESP:null);eraGesp=g;armas();ajustaPainel()}
  renderComp();travar()});
 
@@ -536,7 +542,7 @@ function renderComp(){if(!reg()){$('#compBox').innerHTML='';return}
   const lst=(k,n,l,off)=>cx(k,n,`<select id="a_${k}${i}" data-k="${k}" data-i="${i}"${off?' disabled':''}>${opcoes(l,a[k])}</select>`);
   const fixo=(n,v)=>`<div><label class="l">${n}</label><input type="text" value="${esc(v)}" aria-label="${n}" disabled></div>`;
   const opc='',erro=a.serie&&!serieOk(a.serie);
-  return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:16px"><h3>Dados complementares da arma</h3><span style="margin-left:auto">Autorização: <strong>${esc(comAut()?(autSel()||{}).num||AUT_REG.num:AUT_REG.num)}</strong></span>${armasReg.length>1?`<button type="button" class="btn" data-rem="${i}">Remover</button>`:''}</div><div class="grid3">`
+  return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:16px"><h3>Dados complementares da arma</h3>${comAut()?`<span style="margin-left:auto">Autorização: <strong>${esc((autSel()||{}).num||AUT_REG.num)}</strong></span>`:''}${armasReg.length>1?`<button type="button" class="btn" data-rem="${i}">Remover</button>`:''}</div><div class="grid3">`
   +(pj()?lst('esp','Espécie',Object.keys(base),true)+lst('cal','Calibre',base[a.esp]||[],true):fixo('Espécie',h.esp)+fixo('Calibre',h.cal))
   +lst('marca','Marca',MARCAS)+txt('serie','Número de série da arma de fogo','text','Ex.: ABC12345')+txt('cnpj','CNPJ do fornecedor')+txt('nf','Número da nota fiscal'+opc)+txt('data','Data da nota fiscal'+opc,'date')
   +`</div><p id="serieErro${i}" role="alert" style="color:#B3261E;margin:8px 0 0"${erro?'':' hidden'}>Número de série inválido: use somente letras e números, sem espaços ou caracteres especiais.</p></div>`}).join('')
@@ -565,6 +571,7 @@ $('#form').addEventListener('input',()=>travar());
 $('#form').addEventListener('change',()=>travar());
 
 $('#cat').addEventListener('change',pjRen);
+$('#cat').addEventListener('change',()=>{msgEmp()});
 aplicaServico();
 show(-1);
 </script>
