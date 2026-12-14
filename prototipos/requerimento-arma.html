@@ -144,6 +144,7 @@ textarea{border-color:#8E919F}
 .gru [style*="min-width:300px"]{flex:0 1 auto!important}
 .msg{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFEBB9;color:#856404;padding:12px 16px;border-radius:4px;margin-bottom:24px}
 .msg[hidden]{display:none}
+.msg.msg-info{background:#CFDBE8;color:#0F4B8B;justify-content:flex-start;margin:16px 0 0}.msg.msg-info svg{flex:none}
 #msgIdade{margin:16px 0 0;justify-content:flex-start;flex-wrap:nowrap}
 .msg div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.msg b{font-weight:700;line-height:16px}.msg span{line-height:24px}
 .msg i{display:flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px}
@@ -210,7 +211,7 @@ textarea{border-color:#8E919F}
 <div class="panel" id="armaBox"><h3>Espécie e Calibre</h3><div class="grid" style="column-gap:24px">
 <div><label class="l" for="esp">Espécie*</label><select id="esp"></select></div>
 <div><label class="l" for="cal">Calibre*</label><select id="cal" disabled><option value="">Selecione</option></select></div>
-</div></div>
+</div><div class="msg msg-info" id="msgCaca" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Na categoria Caçador de Subsistência, é permitida somente a aquisição de arma de fogo portátil de uso permitido, de tiro simples, com um ou dois canos, de alma lisa e de calibre igual ou inferior a 16, nos termos do § 5º do art. 6º da Lei n. 10.826, de 2003. A solicitação de arma fora desse perfil será indeferida na análise.</span></div></div>
 <div id="compBox" hidden></div>
 </div>
 
@@ -360,9 +361,11 @@ const validaCad=()=>{const v=$('#cad').value.trim(),a=ARMAS_SINARM[v],erro=!!v&&
  $('#cad').style.borderColor=erro?'#B3261E':'';if(a)setTimeout(()=>{if(cadOk())$('#cad').style.borderColor='var(--green)'},250);$('#cadOk').toggleAttribute('hidden',!a);$('#cadDados').hidden=!a;$('#cadMsg').style.color=erro?'#B3261E':a?'var(--green)':'';
  $('#cadMsg').textContent=erro?restMsg(v)||(transf()?'Código não encontrado entre as armas registradas no Sinarm.':'Código não encontrado entre as armas registradas em seu nome.'):a?'Arma localizada.':''};
 const AQUISICAO='Autorização de Aquisição de arma de fogo';
+// HU 178: Aquisição - Caçador de Subsistência
+const cacador=()=>$('#srv').value==AQUISICAO&&$('#cat').value=='Caçador de Subsistência';
 const aquis=()=>$('#srv').value==AQUISICAO;
 const novo=()=>{const c=$('#cat').value;return (aquis()||semAut())&&NOVOS.includes(c)?c:''};
-const calAtual=()=>CAL_NOVOS[novo()]||CAL;
+const calAtual=()=>cacador()?{...CAL,Espingarda:['12','16','20','28','.410']}:CAL_NOVOS[novo()]||CAL;
 const armas=()=>{fill($('#esp'),Object.keys(calAtual()));$('#esp').options[0].text='Selecione';fill($('#cal'),[]);$('#cal').options[0].text='Selecione';$('#cal').disabled=true};
 const CATS_PF=['Cidadão','Caçador de Subsistência','Servidor Público'];
 const CATS_PJ=['Órgão Público com Taxa','Órgão Público sem Taxa','Empresa de Segurança Privada','Empresa com Segurança Orgânica'];
@@ -387,7 +390,7 @@ const perfilTransf=()=>{const c=$('#cat').value;if(NOVOS.includes(c))return{carg
  const ativo=sit=='Ativo';return{cargo:r[0],sit,reduzida:!!(ativo&&r[1]),isento:!!(ativo&&r[2]),restrito:!!r[3],transf:1}};
 // HU 187: Aquisição - Servidor Público Não Policial. Valor: tem Calibre Restrito (CA 7.2)
 const NAO_POL={'Agente da Escolta de Presos':1,'Agente Prisional':1,'Analista Tributário da Receita Federal':1,'Analista Tributário do Trabalho':0,'Auditor Fiscal da Receita Federal':1,'Auditor Fiscal do Trabalho':0,'Guarda Municipal':1,'Guarda Portuário (Quadro Efetivo)':0,'Guarda Prisional (Quadro Efetivo)':1,'Integrante da Abin':1,'Magistrado':1,'Membro do Ministério Público':1,'Perito Criminal':1,'Policial da Câmara Federal':1,'Policial do Senado Federal':1,'Servidor do Quadro do Judiciário ou do Ministério Público no exercício de funções de segurança':0,'Servidores com atividade de fiscalização do IBAMA':0,'Servidores com atividade de fiscalização do ICMBio':0};
-const perfil=()=>{if(porte())return perfilPorte();if(transf())return perfilTransf();if(pj()||comAut())return null;const n=novo();if(n)return{cargo:n,sit:'',reduzida:false,isento:false,restrito:false,sub:n==NOVOS[1]};
+const perfil=()=>{if(porte())return perfilPorte();if(transf())return perfilTransf();if(pj()||comAut())return null;const n=novo();if(n)return{cargo:n,sit:'',reduzida:false,isento:cacador(),restrito:false,sub:n==NOVOS[1],cac:cacador()};
  const c=CARGOS.find(x=>x[0]==$('#cargo').value),s=sitV();if(!c||!s)return null;
  const ativo=s=='Ativo';if(aquis()&&$('#cat').value=='Servidor Público'&&c[0] in NAO_POL)return{cargo:c[0],sit:s,np:1,reduzida:false,isento:!!(ativo&&c[2]),restrito:!!NAO_POL[c[0]]};
  return{cargo:c[0],sit:s,reduzida:!!(ativo&&c[1]),isento:!!(ativo&&c[2]),restrito:!!c[3]}};
@@ -397,6 +400,9 @@ const RESID=['Conta de telefone','Conta de luz','Conta de água','Conta de gás'
 const FUNC='Identificação funcional para profissionais da segurança pública com porte por prerrogativa de função';
 const doc=(n,tipos=[n],opc=0)=>({n,tipos,opc,t:'',f:[]});
 const lista=(p={})=>{
+ // HU 178, CA 5: caçador de subsistência
+ if(p.cac)return[doc('Documento de identificação pessoal',['RG','CNH','Passaporte','Carteira de trabalho','Carteira de identificação funcional','Carteira Profissional']),
+  doc('Comprovante de residência em área rural'),doc('Atestado de bons antecedentes')];
  // HU 187, CA 7: cargo não policial, ativo ou aposentado
  if(p.np)return[doc('Documento de identificação pessoal',['RG','CNH','Passaporte','Carteira de trabalho','Carteira de identificação funcional','Carteira Profissional']),
   ...['Federal','Estadual','Eleitoral','Militar'].map(j=>doc('Certidão negativa de antecedentes criminais da Justiça '+j)),
@@ -435,7 +441,7 @@ function renderDocs(){
  $('#docs').innerHTML=docs.map((d,i)=>{const tot=d.f.reduce((a,x)=>a+x.kb,0),n=d.f.length;
   const box=n?`<div class="nm"><div style="display:flex;gap:6px;align-items:center">${IC.q}${n>1?'Vários arquivos enviados':d.f[0].name}</div><small>${fmt(tot)}</small></div><button type="button" class="btn pb i" data-add="${i}">Anexar mais</button><button type="button" class="btn dl i" data-del="${i}">Excluir</button>`
    :`<button type="button" class="btn pb i" data-add="${i}">Anexar Documentos</button>`;
-  return `<div class="doc"><div><h4>${i+1}. ${d.n}${d.opc?' <small>(opcional)</small>':reg()?'':' *'}</h4><div class="tp"${aquis()&&$('#cat').value=='Servidor Público'&&d.tipos.length==1&&d.tipos[0]==d.n?' style="display:none"':''}><label for="tp${i}">Tipo de documento enviado</label><select id="tp${i}" data-tp="${i}" style="min-width:0"><option value="">Selecionar</option>${d.tipos.map(t=>`<option${t==d.t?' selected':''}>${t}</option>`).join('')}</select></div></div><div class="up ${n?'has':''}">${box}</div></div>`}).join('');
+  return `<div class="doc"><div><h4>${i+1}. ${d.n}${d.opc?' <small>(opcional)</small>':reg()?'':' *'}</h4><div class="tp"${aquis()&&($('#cat').value=='Servidor Público'||cacador())&&d.tipos.length==1&&d.tipos[0]==d.n?' style="display:none"':''}><label for="tp${i}">Tipo de documento enviado</label><select id="tp${i}" data-tp="${i}" style="min-width:0"><option value="">Selecionar</option>${d.tipos.map(t=>`<option${t==d.t?' selected':''}>${t}</option>`).join('')}</select></div></div><div class="up ${n?'has':''}">${box}</div></div>`}).join('');
 }
 $('#docs').onchange=e=>{const s=e.target.dataset.tp;if(s!==undefined)docs[+s].t=e.target.value};
 $('#docs').onclick=e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
@@ -450,6 +456,8 @@ $('#editDados').onclick=()=>{const pp=$('#pp'),on=!pp.classList.contains('edit')
 let step=-1;
 // CA 4: cargo e situação funcional obrigatórios na aquisição por Servidor Público
 const faltaCargo=()=>aquis()&&$('#cat').value=='Servidor Público'?[!CARGOS.some(c=>c[0]==$('#cargo').value)&&'cargo',!sitV()&&'situação funcional'].filter(Boolean):[];
+// HU 178, CA 4.2
+const faltaArma=()=>cacador()?[!$('#esp').value&&'espécie',!$('#cal').value&&'calibre'].filter(Boolean):[];
 // HU 186, CA 5: idade mínima. Lista ilustrativa: a oficial é a mantida no Sinarm.
 const CARGOS_MENOR25=['Agente do GSI','Agente Prisional','Agente da Escolta de Presos','Analista Tributário da Receita Federal','Analista Tributário do Trabalho','Auditor Fiscal da Receita Federal','Auditor Fiscal do Trabalho','Guarda Municipal','Guarda Portuário (Quadro Efetivo)','Guarda Prisional (Quadro Efetivo)','Integrante da Abin','Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal','Policial da Câmara Federal','Policial do Senado Federal'];
 const idade=()=>{const c=$$('#pp .r div').find(d=>d.querySelector('b').textContent=='Data de nascimento'),[d,m,a]=c.querySelector('span').textContent.trim().split('/').map(Number),h=new Date();
@@ -463,16 +471,16 @@ const cadPendente=()=>porte()&&!cadOk();
 const travar=()=>{$('#avisoCad').hidden=!cadPendente();
  const f=step==1?falta1():step==2||step==LAST-1?[...falta1(),...falta2()]:[];
  $('#faltaReg').hidden=!f.length;$('#faltaReg').textContent=f.length?'Para continuar, preencha corretamente: '+[...new Set(f)].join(', ')+'.':'';
- const bi=step==1&&menorBloqueado(),fc=step==1?faltaCargo():[];$('#msgIdade').hidden=!bi;$('#next').disabled=bi||!!fc.length;$('#faltaReg').hidden=!fc.length;$('#faltaReg').textContent=fc.length?'Para continuar, informe: '+fc.join(' e ')+'.':'';$('#avisoCad').hidden=true};
-const show=i=>{const bloq=i>1&&(menorBloqueado()||!!faltaCargo().length);if(bloq)i=1;step=i;const portal=i<0,g=i==LAST;
+ const bi=step==1&&menorBloqueado(),fc=step==1?faltaCargo():step==2?faltaArma():[];$('#msgIdade').hidden=!bi;$('#next').disabled=bi||!!fc.length;$('#faltaReg').hidden=!fc.length;$('#faltaReg').textContent=fc.length?'Para continuar, informe: '+fc.join(' e ')+'.':'';$('#avisoCad').hidden=true};
+const show=i=>{const bloq=i>1&&(menorBloqueado()||!!faltaCargo().length);if(!bloq&&i>2&&faltaArma().length)i=2;if(bloq)i=1;step=i;const portal=i<0,g=i==LAST;
  syncDocs();const p=perfil();
  msgEmp();
- $('#necPorte').hidden=ocorr()||traf()||pj()||(aquis()&&$('#cat').value=='Servidor Público'&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes($('#cargo').value))||(aquis()&&$('#cat').value=='Servidor Público'&&$('#cargo').value in NAO_POL); // HU 186 e 187
+ $('#necPorte').hidden=ocorr()||traf()||pj()||cacador()||(aquis()&&$('#cat').value=='Servidor Público'&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes($('#cargo').value))||(aquis()&&$('#cat').value=='Servidor Público'&&$('#cargo').value in NAO_POL); // HU 186 e 187
  const rpf=$('#srv').value=='Reg'&&CATS_PF.includes($('#cat').value); // HU 179: registro pessoa física, 3 termos
  $$('.termo').forEach(t=>t.hidden=(pj()&&!rpf)||('completa' in t.dataset&&(rpf||comAut()||!!(p&&p.reduzida))));$('#semTermo').hidden=!pj()||rpf;renderComp();
  const cobra=!porte()&&!!p&&!p.isento;$('#gru').hidden=!cobra;$('#semGru').hidden=cobra;$('#valor').textContent=TAXA;
  const falta=!p&&$('#cat').value=='Servidor Público';
- $('#semGru').innerHTML=falta?'Informe cargo e situação funcional na etapa Formulário para calcular a taxa.':`<h3>Pagamento não necessário</h3><p>Não há necessidade de pagamento para esta solicitação. Nenhuma GRU será gerada.${p?` Taxa isenta para ${p.cargo} (${p.sit}).`:''}</p>`;
+ $('#semGru').innerHTML=falta?'Informe cargo e situação funcional na etapa Formulário para calcular a taxa.':`<h3>Pagamento não necessário</h3><p>Não há necessidade de pagamento para esta solicitação. Nenhuma GRU será gerada.${p?` Taxa isenta para ${p.cargo}${p.sit?` (${p.sit})`:''}.`:''}</p>`;
  if(porte()&&p)$('#semGru').innerHTML=p.isento
   ?`<h3>Pagamento não necessário</h3><p>Não há necessidade de pagamento. Taxa isenta para ${p.cargo} (${p.sit}). Em caso de deferimento, o documento de Porte de Arma de Fogo será gerado diretamente.</p>`
   :`<h3>Pagamento após o deferimento</h3><p>Nenhum pagamento é necessário agora. Em caso de deferimento, total ou em parte, será gerada a GRU de ${TAXA_PORTE} (Expedição de porte de arma, código STN 140384 / SIAR 388). O documento de porte será emitido após a confirmação do pagamento.</p>`;
@@ -480,6 +488,8 @@ const show=i=>{const bloq=i>1&&(menorBloqueado()||!!faltaCargo().length);if(bloq
  $('#gruInst').textContent='Recolhimento de taxa de Fisco Prod Contr EB Taxa de Cancelamento de CR PF';
  if(renReg())renGru();
  if(ocorr()||traf()){$$('.termo').forEach(t=>t.hidden=!/Ciência|Acompanhar/.test(t.querySelector('h3').textContent));$('#semTermo').hidden=true;$('#gru').hidden=true;$('#semGru').hidden=false;$('#semGru').innerHTML='<h3>Pagamento não necessário</h3><p>'+(traf()?'A guia de tráfego de arma de fogo é isenta':'O registro de ocorrência em arma de fogo é isento')+' de taxa. Nenhuma GRU será gerada.</p>'}
+ if(cacador())$$('.termo').forEach(t=>t.hidden=!/Ciência|Acompanhar/.test(t.querySelector('h3').textContent));
+ $('#msgCaca').hidden=!cacador();
  document.body.classList.toggle('portal',portal);
  // Início › Iniciar nova solicitação › serviço (o último item é a página atual, sem link)
  const trilha=['Iniciar nova solicitação',...(i>0?[$('#srv').selectedOptions[0].text]:[])];
