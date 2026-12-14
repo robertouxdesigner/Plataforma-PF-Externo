@@ -385,15 +385,24 @@ const GSI_TRANSF=['Agente do GSI',0,1,1]; // HU 184: completa, calibre restrito,
 const perfilTransf=()=>{const c=$('#cat').value;if(NOVOS.includes(c))return{cargo:c,sit:'',reduzida:false,isento:false,restrito:false,transf:1};
  if(c!='Servidor Público')return null;const g=$('#cargo').value,r=g==GSI_TRANSF[0]?GSI_TRANSF:CARGOS.find(x=>x[0]==g),sit=sitV();if(!r||!sit)return null;
  const ativo=sit=='Ativo';return{cargo:r[0],sit,reduzida:!!(ativo&&r[1]),isento:!!(ativo&&r[2]),restrito:!!r[3],transf:1}};
+// HU 187: Aquisição - Servidor Público Não Policial. Valor: tem Calibre Restrito (CA 7.2)
+const NAO_POL={'Agente da Escolta de Presos':1,'Agente Prisional':1,'Analista Tributário da Receita Federal':1,'Analista Tributário do Trabalho':0,'Auditor Fiscal da Receita Federal':1,'Auditor Fiscal do Trabalho':0,'Guarda Municipal':1,'Guarda Portuário (Quadro Efetivo)':0,'Guarda Prisional (Quadro Efetivo)':1,'Integrante da Abin':1,'Magistrado':1,'Membro do Ministério Público':1,'Perito Criminal':1,'Policial da Câmara Federal':1,'Policial do Senado Federal':1,'Servidor do Quadro do Judiciário ou do Ministério Público no exercício de funções de segurança':0,'Servidores com atividade de fiscalização do IBAMA':0,'Servidores com atividade de fiscalização do ICMBio':0};
 const perfil=()=>{if(porte())return perfilPorte();if(transf())return perfilTransf();if(pj()||comAut())return null;const n=novo();if(n)return{cargo:n,sit:'',reduzida:false,isento:false,restrito:false,sub:n==NOVOS[1]};
  const c=CARGOS.find(x=>x[0]==$('#cargo').value),s=sitV();if(!c||!s)return null;
- const ativo=s=='Ativo';return{cargo:c[0],sit:s,reduzida:!!(ativo&&c[1]),isento:!!(ativo&&c[2]),restrito:!!c[3]}};
+ const ativo=s=='Ativo';if(aquis()&&$('#cat').value=='Servidor Público'&&c[0] in NAO_POL)return{cargo:c[0],sit:s,np:1,reduzida:false,isento:!!(ativo&&c[2]),restrito:!!NAO_POL[c[0]]};
+ return{cargo:c[0],sit:s,reduzida:!!(ativo&&c[1]),isento:!!(ativo&&c[2]),restrito:!!c[3]}};
 
 const RENDA=['Contracheque','Holerite','CTPS','DECORE','OAB e certidão de regularidade','Junta Comercial','CNPJ','CCMEI','DASN-SIMEI','DAS-MEI','Comprovante de rendimento INSS','Outros'];
 const RESID=['Conta de telefone','Conta de luz','Conta de água','Conta de gás'];
 const FUNC='Identificação funcional para profissionais da segurança pública com porte por prerrogativa de função';
 const doc=(n,tipos=[n],opc=0)=>({n,tipos,opc,t:'',f:[]});
 const lista=(p={})=>{
+ // HU 187, CA 7: cargo não policial, ativo ou aposentado
+ if(p.np)return[doc('Documento de identificação pessoal',['RG','CNH','Passaporte','Carteira de trabalho','Carteira de identificação funcional','Carteira Profissional']),
+  ...['Federal','Estadual','Eleitoral','Militar'].map(j=>doc('Certidão negativa de antecedentes criminais da Justiça '+j)),
+  doc('Comprovante de ocupação lícita',[...RENDA,'Comprovante de aposentadoria']),doc('Comprovante de residência fixa',RESID),
+  ...['capacidade técnica','aptidão psicológica'].map(a=>{const n=`Comprovante de ${a} para o manuseio de arma de fogo`;return doc(n,[n,FUNC])}),
+  ...(p.restrito?[doc('Calibre Restrito (Anexo A)',undefined,1)]:[])];
  // HU 186, CA 7.1 e 7.2: aquisição por cargo policial
  if(aquis()&&p.sit&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes(p.cargo))
   return[doc('Documento de identificação pessoal',['RG','CNH','Passaporte','Carteira de trabalho','Carteira de identificação funcional','Carteira Profissional']),
@@ -413,7 +422,7 @@ const lista=(p={})=>{
 let docs=[],chave=null,target=-1;
 const syncDocs=()=>{const p=perfil(),k=[$('#srv').value,porte(),pj(),modo,$('#cat').value,p?p.cargo+p.sit:'',traf()?$('#fin').value:''].join('|');
  if(k!=chave){chave=k;docs=docsReg()||lista(p||undefined);$$('.aceite').forEach(c=>c.checked=false)}
- $('#perfil').textContent=!p?'':novo()||p.cid||(p.transf&&!p.sit)?p.cargo:`${p.cargo} · ${p.sit} · Lista ${p.reduzida||p.aposentado?'reduzida':'completa'}`;
+ $('#perfil').textContent=!p?'':novo()||p.cid||(p.transf&&!p.sit)?p.cargo:p.np?`${p.cargo} · ${p.sit}`:`${p.cargo} · ${p.sit} · Lista ${p.reduzida||p.aposentado?'reduzida':'completa'}`;
  renderDocs()};
 const fmt=kb=>kb<1024?Math.round(kb)+' kbytes':(kb/1024).toFixed(1)+' mbytes';
 const IC={q:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="1" y="1" width="22" height="22" rx="4" fill="#3363CC" stroke="none"/><circle cx="11" cy="11" r="5"/><path d="M15 15l4 4"/></svg>',
@@ -426,7 +435,7 @@ function renderDocs(){
  $('#docs').innerHTML=docs.map((d,i)=>{const tot=d.f.reduce((a,x)=>a+x.kb,0),n=d.f.length;
   const box=n?`<div class="nm"><div style="display:flex;gap:6px;align-items:center">${IC.q}${n>1?'Vários arquivos enviados':d.f[0].name}</div><small>${fmt(tot)}</small></div><button type="button" class="btn pb i" data-add="${i}">Anexar mais</button><button type="button" class="btn dl i" data-del="${i}">Excluir</button>`
    :`<button type="button" class="btn pb i" data-add="${i}">Anexar Documentos</button>`;
-  return `<div class="doc"><div><h4>${i+1}. ${d.n}${d.opc?' <small>(opcional)</small>':reg()?'':' *'}</h4><div class="tp"><label for="tp${i}">Tipo de documento enviado</label><select id="tp${i}" data-tp="${i}" style="min-width:0"><option value="">Selecionar</option>${d.tipos.map(t=>`<option${t==d.t?' selected':''}>${t}</option>`).join('')}</select></div></div><div class="up ${n?'has':''}">${box}</div></div>`}).join('');
+  return `<div class="doc"><div><h4>${i+1}. ${d.n}${d.opc?' <small>(opcional)</small>':reg()?'':' *'}</h4><div class="tp"${aquis()&&$('#cat').value=='Servidor Público'&&d.tipos.length==1&&d.tipos[0]==d.n?' style="display:none"':''}><label for="tp${i}">Tipo de documento enviado</label><select id="tp${i}" data-tp="${i}" style="min-width:0"><option value="">Selecionar</option>${d.tipos.map(t=>`<option${t==d.t?' selected':''}>${t}</option>`).join('')}</select></div></div><div class="up ${n?'has':''}">${box}</div></div>`}).join('');
 }
 $('#docs').onchange=e=>{const s=e.target.dataset.tp;if(s!==undefined)docs[+s].t=e.target.value};
 $('#docs').onclick=e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
@@ -439,6 +448,8 @@ $('#fileIn').onchange=e=>{const d=docs[target],fs=[...e.target.files].map(f=>({n
 $('#warnX').onclick=()=>$('#warn').style.display='none';
 $('#editDados').onclick=()=>{const pp=$('#pp'),on=!pp.classList.contains('edit');pp.classList.toggle('edit',on);pp.querySelectorAll('.r span').forEach(e=>e.contentEditable=on);$('#editDados').textContent=on?'Salvar Dados':'Editar Dados'};
 let step=-1;
+// CA 4: cargo e situação funcional obrigatórios na aquisição por Servidor Público
+const faltaCargo=()=>aquis()&&$('#cat').value=='Servidor Público'?[!CARGOS.some(c=>c[0]==$('#cargo').value)&&'cargo',!sitV()&&'situação funcional'].filter(Boolean):[];
 // HU 186, CA 5: idade mínima. Lista ilustrativa: a oficial é a mantida no Sinarm.
 const CARGOS_MENOR25=['Agente do GSI','Agente Prisional','Agente da Escolta de Presos','Analista Tributário da Receita Federal','Analista Tributário do Trabalho','Auditor Fiscal da Receita Federal','Auditor Fiscal do Trabalho','Guarda Municipal','Guarda Portuário (Quadro Efetivo)','Guarda Prisional (Quadro Efetivo)','Integrante da Abin','Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal','Policial da Câmara Federal','Policial do Senado Federal'];
 const idade=()=>{const c=$$('#pp .r div').find(d=>d.querySelector('b').textContent=='Data de nascimento'),[d,m,a]=c.querySelector('span').textContent.trim().split('/').map(Number),h=new Date();
@@ -452,11 +463,11 @@ const cadPendente=()=>porte()&&!cadOk();
 const travar=()=>{$('#avisoCad').hidden=!cadPendente();
  const f=step==1?falta1():step==2||step==LAST-1?[...falta1(),...falta2()]:[];
  $('#faltaReg').hidden=!f.length;$('#faltaReg').textContent=f.length?'Para continuar, preencha corretamente: '+[...new Set(f)].join(', ')+'.':'';
- const bi=step==1&&menorBloqueado();$('#msgIdade').hidden=!bi;$('#next').disabled=bi;$('#faltaReg').hidden=true;$('#avisoCad').hidden=true};
-const show=i=>{const bloq=i>1&&menorBloqueado();if(bloq)i=1;step=i;const portal=i<0,g=i==LAST;
+ const bi=step==1&&menorBloqueado(),fc=step==1?faltaCargo():[];$('#msgIdade').hidden=!bi;$('#next').disabled=bi||!!fc.length;$('#faltaReg').hidden=!fc.length;$('#faltaReg').textContent=fc.length?'Para continuar, informe: '+fc.join(' e ')+'.':'';$('#avisoCad').hidden=true};
+const show=i=>{const bloq=i>1&&(menorBloqueado()||!!faltaCargo().length);if(bloq)i=1;step=i;const portal=i<0,g=i==LAST;
  syncDocs();const p=perfil();
  msgEmp();
- $('#necPorte').hidden=ocorr()||traf()||pj()||(aquis()&&$('#cat').value=='Servidor Público'&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes($('#cargo').value)); // HU 186
+ $('#necPorte').hidden=ocorr()||traf()||pj()||(aquis()&&$('#cat').value=='Servidor Público'&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes($('#cargo').value))||(aquis()&&$('#cat').value=='Servidor Público'&&$('#cargo').value in NAO_POL); // HU 186 e 187
  const rpf=$('#srv').value=='Reg'&&CATS_PF.includes($('#cat').value); // HU 179: registro pessoa física, 3 termos
  $$('.termo').forEach(t=>t.hidden=(pj()&&!rpf)||('completa' in t.dataset&&(rpf||comAut()||!!(p&&p.reduzida))));$('#semTermo').hidden=!pj()||rpf;renderComp();
  const cobra=!porte()&&!!p&&!p.isento;$('#gru').hidden=!cobra;$('#semGru').hidden=cobra;$('#valor').textContent=TAXA;
