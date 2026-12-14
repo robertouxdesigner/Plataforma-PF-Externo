@@ -392,6 +392,12 @@ const RESID=['Conta de telefone','Conta de luz','Conta de água','Conta de gás'
 const FUNC='Identificação funcional para profissionais da segurança pública com porte por prerrogativa de função';
 const doc=(n,tipos=[n],opc=0)=>({n,tipos,opc,t:'',f:[]});
 const lista=(p={})=>{
+ // HU 186, CA 7.1 e 7.2: aquisição por cargo policial
+ if(aquis()&&p.sit&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes(p.cargo))
+  return[doc('Documento de identificação pessoal',['RG','CNH','Passaporte','Carteira de trabalho','Carteira de identificação funcional','Carteira Profissional']),
+   doc('Comprovante de ocupação lícita',['Contracheque']),doc('Comprovante de residência fixa',RESID),
+   ...(p.sit=='Aposentado'?[doc('Comprovante de aptidão psicológica para o manuseio de arma de fogo')]:[]),
+   ...(p.restrito?[doc('Calibre Restrito (Anexo A)',undefined,1)]:[])];
  if(p.sub)return['Comprovante de efetiva necessidade','Documento de identificação pessoal','Comprovante de residência em área rural','Atestado de bons antecedentes'].map(n=>doc(n));
  const l=p.reduzida?[doc('Comprovante de ocupação lícita',RENDA),doc('Comprovante de residência fixa',RESID)]:[
   ...['Federal','Estadual','Eleitoral','Militar'].map(j=>doc('Certidão negativa de antecedentes criminais da Justiça '+j)),
@@ -443,7 +449,7 @@ const travar=()=>{$('#avisoCad').hidden=!cadPendente();
 const show=i=>{step=i;const portal=i<0,g=i==LAST;
  syncDocs();const p=perfil();
  msgEmp();
- $('#necPorte').hidden=ocorr()||traf()||pj();
+ $('#necPorte').hidden=ocorr()||traf()||pj()||(aquis()&&$('#cat').value=='Servidor Público'&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes($('#cargo').value)); // HU 186
  const rpf=$('#srv').value=='Reg'&&CATS_PF.includes($('#cat').value); // HU 179: registro pessoa física, 3 termos
  $$('.termo').forEach(t=>t.hidden=(pj()&&!rpf)||('completa' in t.dataset&&(rpf||comAut()||!!(p&&p.reduzida))));$('#semTermo').hidden=!pj()||rpf;renderComp();
  const cobra=!porte()&&!!p&&!p.isento;$('#gru').hidden=!cobra;$('#semGru').hidden=cobra;$('#valor').textContent=TAXA;
