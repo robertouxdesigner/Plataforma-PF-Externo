@@ -144,6 +144,7 @@ textarea{border-color:#8E919F}
 .gru [style*="min-width:300px"]{flex:0 1 auto!important}
 .msg{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFEBB9;color:#856404;padding:12px 16px;border-radius:4px;margin-bottom:24px}
 .msg[hidden]{display:none}
+#msgIdade{margin:16px 0 0;justify-content:flex-start;flex-wrap:nowrap}
 .msg div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.msg b{font-weight:700;line-height:16px}.msg span{line-height:24px}
 .msg i{display:flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px}
 </style>
@@ -189,6 +190,7 @@ textarea{border-color:#8E919F}
 <div class="pane"><div class="panel" id="catBox"><h3>Categoria de Atividades</h3>
 <label class="l" for="cat">Selecione a categoria*</label>
 <select id="cat" class="sel"><option value="">Selecione a autorização</option><option>Cidadão</option><option>Caçador de Subsistência</option><option>Servidor Público</option></select>
+<div class="msg" id="msgIdade" role="alert" hidden><i><img src="assets/mensagem/exclamation-triangle.svg" alt="" width="17.495" height="15.4688"></i><span>Não é possível prosseguir com a solicitação. A aquisição de arma de fogo por menor de 25 anos é permitida apenas aos cargos previstos no art. 28 da Lei n. 10.826, de 2003.</span></div>
 <p id="catMsg" role="alert" style="color:#B3261E" hidden>As regras do Porte para Cidadão (HU 181) ainda não estão disponíveis neste protótipo.</p>
 <div class="cargo" id="cargoBox" hidden><p>Selecione o cargo abaixo:</p>
 <label class="l" for="cargo">Cargo*</label>
@@ -437,6 +439,11 @@ $('#fileIn').onchange=e=>{const d=docs[target],fs=[...e.target.files].map(f=>({n
 $('#warnX').onclick=()=>$('#warn').style.display='none';
 $('#editDados').onclick=()=>{const pp=$('#pp'),on=!pp.classList.contains('edit');pp.classList.toggle('edit',on);pp.querySelectorAll('.r span').forEach(e=>e.contentEditable=on);$('#editDados').textContent=on?'Salvar Dados':'Editar Dados'};
 let step=-1;
+// HU 186, CA 5: idade mínima. Lista ilustrativa: a oficial é a mantida no Sinarm.
+const CARGOS_MENOR25=['Agente do GSI','Agente Prisional','Agente da Escolta de Presos','Analista Tributário da Receita Federal','Analista Tributário do Trabalho','Auditor Fiscal da Receita Federal','Auditor Fiscal do Trabalho','Guarda Municipal','Guarda Portuário (Quadro Efetivo)','Guarda Prisional (Quadro Efetivo)','Integrante da Abin','Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal','Policial da Câmara Federal','Policial do Senado Federal'];
+const idade=()=>{const c=$$('#pp .r div').find(d=>d.querySelector('b').textContent=='Data de nascimento'),[d,m,a]=c.querySelector('span').textContent.trim().split('/').map(Number),h=new Date();
+ return h.getFullYear()-a-(h.getMonth()+1<m||h.getMonth()+1==m&&h.getDate()<d?1:0)};
+const menorBloqueado=()=>aquis()&&$('#cat').value=='Servidor Público'&&!!$('#cargo').value&&!!sitV()&&!CARGOS_MENOR25.includes($('#cargo').value)&&idade()<25;
 const steps=$$('.step'),panes=$$('.pane'),LAST=panes.length-1;
 const NEXT=['Continuar para Formulário','Continuar para Armas','Continuar para Documentos','Continuar para Termos','Enviar Solicitação ✓'];
 const HOME='<a href="#" data-home aria-label="Início"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIzLjMwMjkiIGhlaWdodD0iMjAuNjY2NyIgdmlld0JveD0iMCAwIDIzLjMwMjkgMjAuNjY2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImhvbWUiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMjIuMzMzMyAxMEMyMi4xMTY4IDEwLjAwMSAyMS45MDYgOS45MzA3IDIxLjczMzMgOS44TDExLjY2NjcgMi4yNTMzM0wxLjYgOS44QzEuMzg3ODMgOS45NTkxMyAxLjEyMTEzIDEwLjAyNzUgMC44NTg1ODMgOS45ODk5NUMwLjU5NjAzMiA5Ljk1MjQ0IDAuMzU5MTM0IDkuODEyMTcgMC4yMDAwMDQgOS42QzAuMDQwODc0NCA5LjM4NzgzIC0wLjAyNzQ1MjcgOS4xMjExMyAwLjAxMDA1NDYgOC44NTg1OEMwLjA0NzU2MTggOC41OTYwMyAwLjE4NzgzMSA4LjM1OTEzIDAuNDAwMDA0IDguMkwxMS4wNjY3IDAuMkMxMS4yMzk4IDAuMDcwMTc4IDExLjQ1MDMgMCAxMS42NjY3IDBDMTEuODgzIDAgMTIuMDkzNiAwLjA3MDE3OCAxMi4yNjY3IDAuMkwyMi45MzMzIDguMkMyMy4xMjcgOC4zNTcyNiAyMy4yNTQ4IDguNTgxMjEgMjMuMjkxOCA4LjgyNzg5QzIzLjMyODggOS4wNzQ1OCAyMy4yNzIzIDkuMzI2MTggMjMuMTMzMyA5LjUzMzMzQzIzLjA0ODQgOS42NzA2NCAyMi45MzEgOS43ODUgMjIuNzkxNSA5Ljg2NjM3QzIyLjY1MiA5Ljk0NzczIDIyLjQ5NDcgOS45OTM2MiAyMi4zMzMzIDEwVjEwWiIgZmlsbD0iIzM3M0M0MiIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xOS42NjY3IDIwLjY2NjdIMy42NjY2N0MzLjQwMjUzIDIwLjY2MzIgMy4xNTAxOCAyMC41NTY3IDIuOTYzMzggMjAuMzdDMi43NzY1OSAyMC4xODMyIDIuNjcwMTIgMTkuOTMwOCAyLjY2NjY3IDE5LjY2NjdWN0MyLjY2NjY3IDYuNzM0NzggMi43NzIwMyA2LjQ4MDQzIDIuOTU5NTYgNi4yOTI4OUMzLjE0NzEgNi4xMDUzNiAzLjQwMTQ1IDYgMy42NjY2NyA2QzMuOTMxODkgNiA0LjE4NjI0IDYuMTA1MzYgNC4zNzM3OCA2LjI5Mjg5QzQuNTYxMzEgNi40ODA0MyA0LjY2NjY3IDYuNzM0NzggNC42NjY2NyA3VjE4LjY2NjdIMTguNjY2N1Y3QzE4LjY2NjcgNi43MzQ3OCAxOC43NzIgNi40ODA0MyAxOC45NTk2IDYuMjkyODlDMTkuMTQ3MSA2LjEwNTM2IDE5LjQwMTUgNiAxOS42NjY3IDZDMTkuOTMxOSA2IDIwLjE4NjIgNi4xMDUzNiAyMC4zNzM4IDYuMjkyODlDMjAuNTYxMyA2LjQ4MDQzIDIwLjY2NjcgNi43MzQ3OCAyMC42NjY3IDdWMTkuNjY2N0MyMC42NjMyIDE5LjkzMDggMjAuNTU2OCAyMC4xODMyIDIwLjM3IDIwLjM3QzIwLjE4MzIgMjAuNTU2NyAxOS45MzA4IDIwLjY2MzIgMTkuNjY2NyAyMC42NjY3VjIwLjY2NjdaIiBmaWxsPSIjMzczQzQyIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE0LjMzMzMgMjAuNjY2N0MxNC4wNjkyIDIwLjY2MzIgMTMuODE2OCAyMC41NTY3IDEzLjYzIDIwLjM3QzEzLjQ0MzMgMjAuMTgzMiAxMy4zMzY4IDE5LjkzMDggMTMuMzMzMyAxOS42NjY3VjExLjMzMzNIMTBWMTkuNjY2N0MxMCAxOS45MzE5IDkuODk0NjUgMjAuMTg2MiA5LjcwNzExIDIwLjM3MzhDOS41MTk1NyAyMC41NjEzIDkuMjY1MjIgMjAuNjY2NyA5IDIwLjY2NjdDOC43MzQ3OSAyMC42NjY3IDguNDgwNDMgMjAuNTYxMyA4LjI5MjkgMjAuMzczOEM4LjEwNTM2IDIwLjE4NjIgOCAxOS45MzE5IDggMTkuNjY2N1YxMC4zMzMzQzguMDAzNDYgMTAuMDY5MiA4LjEwOTkyIDkuODE2ODQgOC4yOTY3MiA5LjYzMDA1QzguNDgzNTEgOS40NDMyNSA4LjczNTg2IDkuMzM2NzkgOSA5LjMzMzMzSDE0LjMzMzNDMTQuNTk3NSA5LjMzNjc5IDE0Ljg0OTggOS40NDMyNSAxNS4wMzY2IDkuNjMwMDVDMTUuMjIzNCA5LjgxNjg0IDE1LjMyOTkgMTAuMDY5MiAxNS4zMzMzIDEwLjMzMzNWMTkuNjY2N0MxNS4zMjk5IDE5LjkzMDggMTUuMjIzNCAyMC4xODMyIDE1LjAzNjYgMjAuMzdDMTQuODQ5OCAyMC41NTY3IDE0LjU5NzUgMjAuNjYzMiAxNC4zMzMzIDIwLjY2NjdaIiBmaWxsPSIjMzczQzQyIi8+CjwvZz4KPC9zdmc+Cg==" alt=""></a>';
@@ -445,8 +452,8 @@ const cadPendente=()=>porte()&&!cadOk();
 const travar=()=>{$('#avisoCad').hidden=!cadPendente();
  const f=step==1?falta1():step==2||step==LAST-1?[...falta1(),...falta2()]:[];
  $('#faltaReg').hidden=!f.length;$('#faltaReg').textContent=f.length?'Para continuar, preencha corretamente: '+[...new Set(f)].join(', ')+'.':'';
- $('#next').disabled=false;$('#faltaReg').hidden=true;$('#avisoCad').hidden=true};
-const show=i=>{step=i;const portal=i<0,g=i==LAST;
+ const bi=step==1&&menorBloqueado();$('#msgIdade').hidden=!bi;$('#next').disabled=bi;$('#faltaReg').hidden=true;$('#avisoCad').hidden=true};
+const show=i=>{const bloq=i>1&&menorBloqueado();if(bloq)i=1;step=i;const portal=i<0,g=i==LAST;
  syncDocs();const p=perfil();
  msgEmp();
  $('#necPorte').hidden=ocorr()||traf()||pj()||(aquis()&&$('#cat').value=='Servidor Público'&&['Policial Civil','Policial Federal','Policial Ferroviário Federal','Policial Penal','Policial Rodoviário Federal'].includes($('#cargo').value)); // HU 186
