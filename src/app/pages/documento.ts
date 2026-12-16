@@ -42,7 +42,7 @@ import { Modals, Store } from '../shared/store';
         </div>
         <div>
           <div class="panel"><h4>Ações</h4><div class="pb acts4">
-            <button type="button" class="act" (click)="modals.open('export', x)"><img src="documento/export.svg" width="22" height="22" alt="">Exportar</button>
+            <button type="button" class="act" [disabled]="!s.canExport(x)" (click)="modals.open('export', x)"><img src="documento/export.svg" width="22" height="22" alt="">Exportar</button>
             <button type="button" class="act" (click)="s.copy(x.num, 'Número do documento copiado')"><img src="documento/copy.svg" width="22" height="22" alt="">Copiar número</button>
             @if (x.prot) { <button type="button" class="act" (click)="s.openOrigin(x)"><img src="documento/origin.svg" width="22" height="22" alt="">Ver solicitação de Origem</button> }
             <button type="button" class="act" [attr.aria-pressed]="oculto()" (click)="s.toggleHidden(x.id)">@if (oculto()) { <img src="documento/eye.svg" width="22" height="22" alt=""> } @else { <img src="documento/eye-off.svg" width="22" height="22" alt=""> }{{ oculto() ? 'Mostrar documento' : 'Ocultar documento' }}</button></div></div>

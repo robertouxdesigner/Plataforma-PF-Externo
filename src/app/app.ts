@@ -57,7 +57,7 @@ import { Modals, Store, Toasts } from './shared/store';
     <pf-modal-host />
     <div class="toasts" aria-live="polite">
       @for (t of toasts.items(); track t.id) {
-        <div class="toast" [class.info]="t.kind === 'info'" role="status"><pf-icon [name]="t.kind === 'info' ? 'file' : 'ok'" /><span>{{ t.msg }}</span>
+        <div class="toast" [class.info]="t.kind === 'info'" [class.warn]="t.kind === 'warn'" role="status"><pf-icon [name]="t.kind === 'warn' ? 'alert' : t.kind === 'info' ? 'file' : 'ok'" /><span>{{ t.msg }}</span>
           @if (t.undo) { <button type="button" (click)="toasts.dismiss(t.id); t.undo()">Desfazer</button> }</div>
       }
     </div>

@@ -349,6 +349,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px}
 .toasts{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:95;display:flex;flex-direction:column;gap:8px;width:360px;max-width:calc(100% - 32px)}
 .toast{background:#e4f8f0;border:solid #1ea97c;border-width:0 0 0 6px;color:#1b5e3f;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13px;animation:tin .25s}
 .toast.info{background:#e9f1ff;border-color:var(--gov);color:#0c326f}
+.toast.warn{background:#FFF8E3;border-color:#C19515;color:#856404}
 .toast span{flex:1}
 .toast button{background:none;border:0;font-weight:700;color:var(--gov);padding:0}
 @keyframes tin{from{opacity:0;transform:translateX(20px)}}
@@ -505,3 +506,4 @@ pf-solicitacoes .pager{margin:14px 0 0}
 .xopt .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#f8f9fa;display:grid;place-items:center}
 .xopt b{display:block;font-size:14px;font-weight:500;line-height:20.3px;color:#212529}
 .xopt small{display:block;font-size:12px;line-height:17.4px;color:#6c757d}
+.cacts button:disabled,.acts .ab:disabled,.acts4 .act:disabled{opacity:.4;cursor:not-allowed}

@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, HostListener, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { EMAIL, codeOf } from './data';
+import { Doc, EMAIL, codeOf } from './data';
 import { Icon } from './icon';
 import { Qr } from './qr';
 import { Modals, Store, Toasts } from './store';
@@ -22,9 +22,10 @@ const SMALL = ['qr', 'valid', 'remove', 'reval', 'link', 'linked', 'num', 'prefs
           @case ('export') {
             @if (x) {
               <div class="mh"><h3 id="m-title">Exportar documento</h3><button type="button" class="x" (click)="m.close()" aria-label="Fechar"><img src="exportar/close.svg" width="18" height="18" alt=""></button></div>
-              <div class="mb"><p>{{ x.kind }}: <span class="mono">{{ x.num }}</span></p>
-                <button type="button" class="xopt" (click)="dl(x, 'pdf')()"><span class="ic"><img src="exportar/pdf.svg" width="18" height="18" alt=""></span><span><b>Baixar PDF</b><small>Documento oficial gerado pela Polícia Federal</small></span></button>
-                <button type="button" class="xopt" (click)="dl(x, 'png')()"><span class="ic"><img src="exportar/png.svg" width="18" height="18" alt=""></span><span><b>Baixar imagem (PNG)</b><small>Imagem do documento para seu dispositivo</small></span></button></div>
+              <div class="mb"><p>{{ x.kind }} · <span class="mono">{{ x.num }}</span></p>
+                <button type="button" class="xopt" (click)="exportar(x, 'pdf', $event)"><span class="ic"><img src="exportar/pdf.svg" width="18" height="18" alt=""></span><span><b>Baixar PDF</b><small>Documento oficial</small></span></button>
+                <button type="button" class="xopt" (click)="exportar(x, 'png', $event)"><span class="ic"><img src="exportar/png.svg" width="18" height="18" alt=""></span><span><b>Baixar imagem (PNG)</b><small>Imagem do documento para guardar ou anexar</small></span></button>
+                <button type="button" class="xopt" (click)="exportar(x, 'email', $event)"><span class="ic"><img src="exportar/email.svg" width="18" height="18" alt=""></span><span><b>Enviar por e-mail</b><small>Envia o PDF para o e-mail cadastrado no Portal PF</small></span></button></div>
               <div class="mf"><button type="button" class="btn out" (click)="m.close()">Cancelar</button></div>
             }
           }
@@ -54,7 +55,7 @@ const SMALL = ['qr', 'valid', 'remove', 'reval', 'link', 'linked', 'num', 'prefs
               <ng-container *ngTemplateOutlet="hdr; context: { $implicit: x.kind }" />
               @if (m.seed() === 'card') {
                 <div class="mb"><p class="mono" style="margin-top:-6px">Nº {{ x.num }}</p>
-                  <ng-container *ngTemplateOutlet="opt; context: { ic: 'export', t: 'Exportar', s: 'PDF ou imagem', fn: to('export', x) }" />
+                  @if (s.canExport(x)) { <ng-container *ngTemplateOutlet="opt; context: { ic: 'export', t: 'Exportar', s: 'PDF, imagem ou e-mail', fn: to('export', x) }" /> }
                   <ng-container *ngTemplateOutlet="opt; context: { ic: 'copy', t: 'Copiar número', s: 'Para colar em formulários', fn: cp(x.num, 'Número do documento copiado') }" />
                   @if (x.prot) {
                     <ng-container *ngTemplateOutlet="opt; context: { ic: 'file', t: 'Ver solicitação de Origem', s: 'Abre o pedido ' + x.prot + ' em Solicitações', fn: origin(x) }" />
@@ -203,7 +204,13 @@ export class ModalHost implements OnDestroy {
     this.s.toggleHidden(x.id); this.m.close();
     this.toast.show(this.s.hidden().has(x.id) ? 'Movido para Carteiras Ocultas' : 'Carteira reexibida');
   };
-  dl = (x: any, ext: string) => () => { this.m.close(); this.toast.show('Download iniciado: ' + x.type + '_' + x.num.replace(/\W/g, '') + '.' + ext); };
+  /** HU-136. No protótipo, a falha (CA 6) acontece sem conexão ou com Option/Alt + clique. */
+  exportar(x: Doc, op: 'pdf' | 'png' | 'email', e: MouseEvent) {
+    this.m.close();
+    if (!navigator.onLine || e.altKey) this.toast.show('Não foi possível exportar o documento. Tente novamente.', 'warn');
+    else if (op === 'email') this.toast.show('E-mail enviado com sucesso.');
+    else this.toast.show(`Download iniciado: ${x.kind}_${x.num.replace(/\W/g, '')}.${op}`, 'info');
+  }
   findNum(v: string) {
     v = v.trim();
     const i = this.s.removed().findIndex(r => r.doc.num === v);

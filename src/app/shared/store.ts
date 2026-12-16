@@ -79,6 +79,8 @@ export class Store {
   view(doc: Doc): Doc {
     return doc.id === 'cr' && this.expired() ? { ...doc, em: '15/03/2024', val: '07/10/2025' } : doc;
   }
+  /** HU-136 CA 1.2: só documentos válidos (inclui "a vencer") podem ser exportados. */
+  canExport(doc: Doc) { return ['ok', 'warn'].includes(this.status(doc).k); }
   status(doc: Doc): Status {
     doc = this.view(doc);
     if (doc.blocked) return { k: 'lock', t: 'Bloqueado' };

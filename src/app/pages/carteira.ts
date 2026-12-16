@@ -69,7 +69,7 @@ import { Modals, Store, Toasts } from '../shared/store';
             </div>
             <img class="line" src="carteira/line.svg" width="288" height="1" alt="">
             <div class="cacts">
-              <button type="button" (click)="modals.open('export', x)"><span class="up"><img src="carteira/upload.svg" width="11.6499" height="11.6667" alt=""></span>Exportar</button>
+              <button type="button" [disabled]="!s.canExport(x)" (click)="modals.open('export', x)"><span class="up"><img src="carteira/upload.svg" width="11.6499" height="11.6667" alt=""></span>Exportar</button>
               <button type="button" class="more" (click)="modals.open('more', x, 'card')" aria-label="Mais opções"><img src="carteira/more.svg" width="15" height="15" alt=""></button>
             </div>
           </article>
@@ -82,7 +82,7 @@ import { Modals, Store, Toasts } from '../shared/store';
             <td><span class="tag" [class]="s.status(x).k">{{ s.status(x).t }}</span></td>
             <td><div class="acts">
               <a class="ab" title="Visualizar" aria-label="Visualizar" [routerLink]="['/documento', x.id]"><pf-icon name="search" /></a>
-              <button type="button" class="ab" title="Exportar" aria-label="Exportar" (click)="modals.open('export', x)"><pf-icon name="export" /></button>
+              <button type="button" class="ab" title="Exportar" aria-label="Exportar" [disabled]="!s.canExport(x)" (click)="modals.open('export', x)"><pf-icon name="export" /></button>
               <button type="button" class="ab" title="QR Code" aria-label="QR Code" (click)="modals.open('qr', x)"><pf-icon name="qr" /></button>
               <a class="ab" title="Histórico" aria-label="Histórico" [routerLink]="['/historico', x.id]"><pf-icon name="hist" /></a>
               @if (s.hidden().has(x.id)) {
