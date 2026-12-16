@@ -55,8 +55,8 @@ const SMALL = ['qr', 'valid', 'remove', 'reval', 'link', 'linked', 'num', 'prefs
               <ng-container *ngTemplateOutlet="hdr; context: { $implicit: x.kind }" />
               @if (m.seed() === 'card') {
                 <div class="mb"><p class="mono" style="margin-top:-6px">Nº {{ x.num }}</p>
+                  <ng-container *ngTemplateOutlet="opt; context: { ic: 'copy', t: 'Copiar número do documento', fn: cp(x.num, 'Número copiado') }" />
                   @if (s.canExport(x)) { <ng-container *ngTemplateOutlet="opt; context: { ic: 'export', t: 'Exportar', s: 'PDF, imagem ou e-mail', fn: to('export', x) }" /> }
-                  <ng-container *ngTemplateOutlet="opt; context: { ic: 'copy', t: 'Copiar número', s: 'Para colar em formulários', fn: cp(x.num, 'Número do documento copiado') }" />
                   @if (x.prot) {
                     <ng-container *ngTemplateOutlet="opt; context: { ic: 'file', t: 'Ver solicitação de Origem', s: 'Abre o pedido ' + x.prot + ' em Solicitações', fn: origin(x) }" />
                   }
@@ -64,7 +64,7 @@ const SMALL = ['qr', 'valid', 'remove', 'reval', 'link', 'linked', 'num', 'prefs
                 </div>
               } @else {
               <div class="mb"><p class="mono" style="margin-top:-6px">Nº {{ x.num }}</p>
-                <ng-container *ngTemplateOutlet="opt; context: { ic: 'copy', t: 'Copiar número do documento', s: 'Para colar em formulários', fn: cp(x.num, 'Número copiado') }" />
+                <ng-container *ngTemplateOutlet="opt; context: { ic: 'copy', t: 'Copiar número do documento', fn: cp(x.num, 'Número copiado') }" />
                 <ng-container *ngTemplateOutlet="opt; context: { ic: 'qr', t: 'Copiar código do QR Code', s: 'Copia o código de validação', fn: cp(codeOf(x), 'Código do QR copiado') }" />
                 <ng-container *ngTemplateOutlet="opt; context: { ic: 'shield', t: 'Validar documento', s: 'Confere autenticidade e situação na base da PF', fn: to('valid', x) }" />
                 <ng-container *ngTemplateOutlet="opt; context: { ic: 'hist', t: 'Ver histórico', s: 'Emissões, renovações e eventos deste documento', fn: nav(['/historico', x.id]) }" />
