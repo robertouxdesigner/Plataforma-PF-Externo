@@ -26,6 +26,8 @@ export const BASE: Doc[] = [
     fields: [['Atividades', 'Atirador Desportivo · Colecionador'], ['Unidade de vinculação', 'SR/PF/DF'], ['Amparo legal', 'Decreto nº 11.615/2023']] },
   { id: 'craf1', type: 'CRAF', short: 'CRAF', kind: 'Certificado de Registro de Arma de Fogo', name: 'CRAF · Pistola Taurus G2C', num: 'SINARM 2025/004417', em: '14/11/2025', val: '14/11/2035', cat: 'arma', auth: 'a91c00e4b7d2f61e', prot: '2025-0000000530',
     fields: [['Espécie', 'Pistola'], ['Marca / Modelo', 'Taurus / G2C'], ['Calibre', '9 mm (permitido)'], ['Nº de série', 'ACB 482917'], ['Acervo', 'Tiro desportivo'], ['CR vinculado', '010.008.170-32']] },
+  { id: 'craf3', type: 'CRAF', short: 'CRAF', kind: 'Certificado de Registro de Arma de Fogo', name: 'CRAF · Pistola Glock G25', num: 'SINARM 2026/012877', em: '13/10/2026', val: '13/10/2036', cat: 'arma', auth: 'd47b92e1c05a8f36', prot: '2026-0000000095',
+    fields: [['Espécie', 'Pistola'], ['Marca / Modelo', 'Glock / G25'], ['Calibre', '.380 ACP (permitido)'], ['Nº de série', 'BXK 731904'], ['Acervo', 'Defesa pessoal'], ['CR vinculado', '010.008.170-32']] },
   { id: 'gte', type: 'GTE', short: 'Guia', kind: 'Guia de Tráfego Especial', name: 'GTE · Treinamento de tiro', num: '99351026065911', em: '09/09/2026', val: '09/03/2027', cat: 'arma', auth: '7c2be81f04ad', prot: '2026-0000000041',
     fields: [['Origem', 'SHN Qd. 2, Asa Norte, Brasília/DF'], ['Destino', 'Clube de Tiro Planalto · CR 454751'], ['Finalidade', 'Treinamento de tiro desportivo'], ['Produtos', '1 pistola 9 mm · SINARM 2025/004417']] },
   { id: 'aut', type: 'AUT', short: 'Autorização', kind: 'Autorização para Aquisição de Arma de Fogo', name: 'Autorização de aquisição', num: 'AAQ-2026-118204', em: '28/07/2026', val: '26/10/2026', cat: 'arma', auth: 'e30f9a17bb', prot: '2026-0000000033',
@@ -37,6 +39,10 @@ export const BASE: Doc[] = [
 ];
 
 export const HIST: Record<string, HistEntry[]> = {
+  craf3: [
+    { t: 'Registro da arma · emissão do CRAF', when: '13/10/2026', prot: '2026-0000000095', st: 'Vigente', k: 'ok', cur: 1, txt: 'Arma registrada no acervo de defesa pessoal.',
+      docs: [['CRAF', 'emitido em 13/10/2026'], ['Nota fiscal da arma', '02/10/2026']] },
+  ],
   cr: [
     { t: 'Revalidação do CR', when: '07/10/2025', prot: '2025-0000000412', st: 'Vigente', k: 'ok', cur: 1, txt: 'Validade renovada até 07/10/2028.',
       docs: [['Certificado de Registro', 'emitido em 07/10/2025'], ['Comprovante de pagamento (GRU)', '18/09/2025'], ['Laudo de aptidão psicológica', '02/09/2025'], ['Comprovante de capacidade técnica', '28/08/2025']] },
@@ -100,6 +106,7 @@ const DONE: Record<number, [string, string, string, string]> = {
 
 export function buildSol(): SolRow[] {
   const sol: SolRow[] = P1.map(r => ({ tit: r[0], desc: r[1], prot: '2026-' + String(r[2]).padStart(10, '0'), dt: r[3], st: r[4] }));
+  sol.unshift({ tit: 'Registrar Arma de Fogo', desc: 'Deferida', prot: '2026-0000000095', dt: '13/10/2026', st: CO, doc: 'craf3' });
   let day = new Date(2026, 8, 12);
   for (let n = 69; n >= 17; n--) {
     if (DONE[n]) {
